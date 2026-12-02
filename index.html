@@ -559,38 +559,121 @@ section{position:relative;padding:110px 0}
   .wa-float{right:16px;bottom:16px;width:56px;height:56px}
 }
 /* =========================================================
-   ABERTURA (PRELOADER)
+   PALAVRAS QUE GIRAM + PERGUNTAS FREQUENTES
+   ========================================================= */
+.rotator{display:inline-block;vertical-align:top;overflow:hidden;height:1.7em;line-height:1.7em}
+.rotator b{display:inline-block;font-weight:700;transition:transform .5s cubic-bezier(.22,.8,.26,1),opacity .5s}
+.rotator b.out{transform:translateY(-100%);opacity:0}
+.rotator b.in{transform:translateY(100%);opacity:0;transition:none}
+@media (max-width:600px){.hero-tag .rotator{display:block;margin-top:2px}}
+
+.faq{background:linear-gradient(180deg,var(--black),var(--black-2))}
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.faq-item{
+  border:1px solid rgba(212,175,55,.22);border-radius:var(--radius);background:rgba(255,255,255,.015);
+  transition:border-color .35s,background .35s;
+}
+.faq-item.open{border-color:var(--gold);background:linear-gradient(180deg,rgba(212,175,55,.07),transparent)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;
+  background:none;border:none;color:var(--white);cursor:pointer;padding:22px 26px;
+  font-family:'Cinzel',serif;font-size:1.02rem;font-weight:600;letter-spacing:.03em;
+}
+.faq-q:hover{color:var(--gold-bright)}
+.faq-icon{position:relative;width:30px;height:30px;flex-shrink:0;border:1px solid var(--gold);border-radius:50%}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%);transition:transform .4s var(--ease)}
+.faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 26px 24px;color:#cfc9b9}
+@media (max-width:600px){.faq-q{padding:18px 18px;font-size:.92rem}.faq-a p{padding:0 18px 20px}}
+
+/* =========================================================
+   ABERTURA — assinatura dourada + logo voando para o menu
    ========================================================= */
 body.is-loading{overflow:hidden}
-#loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;pointer-events:all}
-#loader .ld-curtain{
-  position:absolute;left:0;right:0;height:50.5%;background:#050505;
-  transition:transform 1.1s cubic-bezier(.77,0,.18,1);
-}
-#loader .ld-curtain.top{top:0;border-bottom:1px solid rgba(212,175,55,0)}
-#loader .ld-curtain.bottom{bottom:0}
-#loader .ld-line{
-  position:absolute;top:50%;left:0;height:1px;width:100%;z-index:2;
-  background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);
-  transform:scaleX(0);opacity:0;
-}
-#loader .ld-inner{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;transition:opacity .6s,transform .8s var(--ease),filter .6s}
-.ld-logo{position:relative;width:200px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ld-logo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ld-logo circle{fill:none;stroke:url(#ldGrad);stroke-width:1.6;stroke-dasharray:597;stroke-dashoffset:597;animation:ld-draw 1.4s cubic-bezier(.65,0,.35,1) .15s forwards}
-.ld-logo .logo-script{font-size:4.1rem;opacity:0;filter:blur(10px);transform:translateY(10px);animation:ld-in 1s var(--ease) .55s forwards}
-.ld-logo .logo-sub{font-size:.8rem;opacity:0;letter-spacing:1.2em;animation:ld-sub 1.2s var(--ease) .9s forwards}
-.ld-bar{width:160px;height:1px;background:rgba(212,175,55,.18);margin-top:34px;overflow:hidden}
-.ld-bar i{display:block;height:100%;width:100%;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;transition:transform .3s linear}
-@keyframes ld-draw{to{stroke-dashoffset:0}}
-@keyframes ld-in{to{opacity:1;filter:blur(0);transform:none}}
-@keyframes ld-sub{to{opacity:1;letter-spacing:.4em}}
-#loader.done .ld-inner{opacity:0;transform:scale(1.15);filter:blur(6px)}
-#loader.done .ld-line{animation:ld-line 1s var(--ease) forwards}
-@keyframes ld-line{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-#loader.open .ld-curtain.top{transform:translateY(-101%)}
-#loader.open .ld-curtain.bottom{transform:translateY(101%)}
+#loader{position:fixed;inset:0;z-index:1000;pointer-events:all}
 #loader.gone{display:none}
+.ld-panel{position:absolute;top:0;bottom:0;width:50.5%;background:#050505;z-index:0;transition:transform 1.25s cubic-bezier(.77,0,.18,1)}
+.ld-panel.l{left:0}.ld-panel.r{right:0}
+.ld-panel::after{
+  content:"";position:absolute;top:0;bottom:0;width:1px;opacity:0;transition:opacity .4s;
+  background:linear-gradient(180deg,transparent,var(--gold-bright) 30%,var(--gold) 70%,transparent);
+  box-shadow:0 0 18px 2px rgba(255,215,0,.5);
+}
+.ld-panel.l::after{right:0}.ld-panel.r::after{left:0}
+#loader.out .ld-panel::after{opacity:1}
+#loader.open .ld-panel.l{transform:translateX(-102%)}
+#loader.open .ld-panel.r{transform:translateX(102%)}
+.ld-spot{
+  position:absolute;top:0;bottom:0;left:-50%;width:200%;z-index:1;pointer-events:none;opacity:0;transform:translateX(-30%);
+  background:radial-gradient(ellipse 22% 48% at 50% 46%,rgba(212,175,55,.26),rgba(212,175,55,.06) 55%,transparent 75%);
+  transition:opacity .5s;
+}
+#loader.go .ld-spot{animation:ld-spot 2.4s cubic-bezier(.22,.8,.26,1) forwards}
+@keyframes ld-spot{to{opacity:1;transform:none}}
+.ld-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ld-logo{position:relative;width:220px;height:220px;will-change:transform;transition:transform 1.15s cubic-bezier(.77,0,.18,1),opacity .35s}
+.ld-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ld-ring .c1{fill:none;stroke:url(#ldGrad);stroke-width:1.8;stroke-dasharray:680;stroke-dashoffset:680;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
+.ld-ring .c2{fill:none;stroke:rgba(212,175,55,.45);stroke-width:.8;stroke-dasharray:2 7;opacity:0;transform-origin:center;transform-box:fill-box}
+#loader.go .c1{animation:ld-draw 1.4s cubic-bezier(.65,0,.35,1) .1s forwards}
+#loader.go .c2{animation:ld-fade .8s ease .9s forwards,ld-rot 24s linear infinite}
+@keyframes ld-draw{to{stroke-dashoffset:0}}
+@keyframes ld-fade{to{opacity:1}}
+@keyframes ld-rot{to{transform:rotate(360deg)}}
+.ld-sign{position:absolute;left:50%;top:43%;width:212px;transform:translate(-50%,-50%);overflow:visible}
+.ld-sign text{
+  font-family:'Great Vibes',cursive;font-size:84px;
+  fill:url(#ldGrad2);fill-opacity:0;stroke:url(#ldGrad);stroke-width:1.1;
+  stroke-dasharray:1500;stroke-dashoffset:1500;
+}
+#loader.go .ld-sign text{animation:ld-sign 2s cubic-bezier(.45,0,.2,1) .45s forwards,ld-ink .9s ease 1.85s forwards}
+@keyframes ld-sign{to{stroke-dashoffset:0}}
+@keyframes ld-ink{to{fill-opacity:1;stroke-width:0}}
+.ld-sign{filter:drop-shadow(0 0 0 rgba(255,215,0,0))}
+#loader.go .ld-sign{animation:ld-glow 1.2s ease 2s forwards}
+@keyframes ld-glow{to{filter:drop-shadow(0 0 14px rgba(255,215,0,.45))}}
+.ld-events{
+  position:absolute;left:0;right:0;top:66%;text-align:center;padding-left:.42em;
+  font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:1.2em;color:var(--white);opacity:0;
+}
+#loader.go .ld-events{animation:ld-sub 1.2s cubic-bezier(.22,.8,.26,1) 1.55s forwards}
+@keyframes ld-sub{to{opacity:1;letter-spacing:.42em}}
+.ld-glint{position:absolute;width:22px;height:22px;opacity:0;pointer-events:none}
+.ld-glint::before,.ld-glint::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;box-shadow:0 0 8px 2px rgba(255,215,0,.9)}
+.ld-glint::before{width:2px;height:100%;transform:translate(-50%,-50%)}
+.ld-glint::after{width:100%;height:2px;transform:translate(-50%,-50%)}
+.ld-glint.g1{top:9%;right:13%}
+.ld-glint.g2{bottom:12%;left:11%;width:16px;height:16px}
+.ld-glint.g3{top:30%;left:72%;width:12px;height:12px}
+#loader.go .g1{animation:ld-glint .9s ease 2.15s}
+#loader.go .g2{animation:ld-glint .9s ease 2.45s}
+#loader.go .g3{animation:ld-glint .8s ease 2.7s}
+@keyframes ld-glint{0%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
+.ld-tag{
+  margin-top:36px;padding-left:.45em;font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.45em;
+  color:var(--white);opacity:0;transform:translateY(12px);text-align:center;transition:opacity .4s;
+}
+#loader.go .ld-tag{animation:ld-up 1s cubic-bezier(.22,.8,.26,1) 2s forwards}
+@keyframes ld-up{to{opacity:1;transform:none}}
+.ld-count{position:absolute;right:40px;bottom:30px;z-index:3;font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.2em;color:var(--gold);transition:opacity .4s}
+.ld-count small{font-size:.65rem;margin-left:2px}
+.ld-progress{position:absolute;left:0;bottom:0;z-index:3;height:2px;width:100%;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(255,215,0,.6);transition:opacity .4s}
+#loader.out .ld-tag,#loader.out .ld-count,#loader.out .ld-progress,#loader.out .ld-spot{opacity:0!important;animation:none}
+#loader.out .c2{opacity:0!important;transition:opacity .3s}
+#loader.land .ld-logo{opacity:0}
+/* visita repetida: versão rápida */
+#loader.quick *{animation-duration:.7s!important;animation-delay:0s!important}
+#loader.quick .c2{animation:none!important}
+@media (max-width:600px){
+  .ld-logo{width:190px;height:190px}
+  .ld-sign{width:184px}
+  .ld-count{right:22px;bottom:22px}
+  .ld-tag{font-size:.64rem;letter-spacing:.32em}
+}
 
 /* =========================================================
    ENTRADA DA CAPA
@@ -605,8 +688,13 @@ body.loaded .intro{
 body.loaded .hero h1.intro{clip-path:inset(-20% -5% -20% -5%);transition:clip-path 1.3s var(--ease) var(--d),opacity 1s var(--ease) var(--d),transform 1.3s var(--ease) var(--d),filter 1s var(--ease) var(--d)}
 .hero-tag.intro{letter-spacing:.8em}
 body.loaded .hero-tag.intro{letter-spacing:.32em;transition:letter-spacing 1.6s var(--ease) var(--d),opacity 1.2s var(--ease) var(--d),filter 1.2s var(--ease) var(--d),transform 1.2s var(--ease) var(--d)}
-.nav{opacity:0;transform:translateY(-100%)}
-body.loaded .nav{opacity:1;transform:none;transition:opacity 1s var(--ease) .9s,transform 1s var(--ease) .9s,background .4s,padding .4s,border-color .4s}
+body:not(.landed) .nav .logo{opacity:0}
+.nav .logo{transition:opacity .35s}
+body:not(.loaded) .nav .nav-links,body:not(.loaded) .nav .lang,body:not(.loaded) .nav .burger{opacity:0}
+body.loaded .nav .nav-links{animation:nav-in 1s var(--ease) .7s both}
+body.loaded .nav .lang,body.loaded .nav .burger{animation:nav-in-down 1s var(--ease) .9s both}
+@keyframes nav-in{from{opacity:0}to{opacity:1}}
+@keyframes nav-in-down{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .wa-float{opacity:0;transform:scale(0)}
 body.loaded .wa-float{opacity:1;transform:none;transition:opacity .6s 1.6s,transform .8s cubic-bezier(.34,1.56,.64,1) 1.6s}
 body.loaded .wa-float:hover{transform:scale(1.1);transition:transform .35s var(--ease)}
@@ -687,7 +775,8 @@ body.loaded .beams{opacity:1}
 
 @media (prefers-reduced-motion:reduce){
   #loader{display:none}
-  .intro,.nav,.wa-float{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+  .nav .logo,.nav .nav-links,.nav .lang,.nav .burger{opacity:1!important}
+  .intro,.wa-float{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
   .about-img,.g-item.reveal{clip-path:none!important}
 }
 </style>
@@ -696,22 +785,31 @@ body.loaded .beams{opacity:1}
 
 <!-- =================== ABERTURA =================== -->
 <div id="loader" aria-hidden="true">
-  <div class="ld-curtain top"></div>
-  <div class="ld-curtain bottom"></div>
-  <div class="ld-line"></div>
-  <div class="ld-inner">
-    <div class="ld-logo">
-      <svg viewBox="0 0 200 200">
-        <defs><linearGradient id="ldGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#9C7A1E"/><stop offset=".5" stop-color="#FFD700"/><stop offset="1" stop-color="#D4AF37"/>
-        </linearGradient></defs>
-        <circle cx="100" cy="100" r="95"/>
+  <div class="ld-panel l"></div>
+  <div class="ld-panel r"></div>
+  <div class="ld-spot"></div>
+  <div class="ld-stage">
+    <div class="ld-logo" id="ldLogo">
+      <svg class="ld-ring" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="ldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9C7A1E"/><stop offset=".45" stop-color="#FFD700"/><stop offset=".7" stop-color="#D4AF37"/><stop offset="1" stop-color="#9C7A1E"/>
+          </linearGradient>
+          <linearGradient id="ldGrad2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#B8912A"/><stop offset=".5" stop-color="#FFE27A"/><stop offset="1" stop-color="#D4AF37"/>
+          </linearGradient>
+        </defs>
+        <circle class="c2" cx="120" cy="120" r="117"/>
+        <circle class="c1" cx="120" cy="120" r="108"/>
       </svg>
-      <span class="logo-script gold-text">Vega's</span>
-      <span class="logo-sub">EVENTS</span>
+      <svg class="ld-sign" viewBox="0 0 260 110"><text x="130" y="80" text-anchor="middle">Vega's</text></svg>
+      <span class="ld-events">EVENTS</span>
+      <i class="ld-glint g1"></i><i class="ld-glint g2"></i><i class="ld-glint g3"></i>
     </div>
-    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-tag" data-i18n="slogan">SEU EVENTO EM BOAS MÃOS</div>
   </div>
+  <div class="ld-count"><span id="ldCount">0</span><small>%</small></div>
+  <div class="ld-progress" id="ldProgress"></div>
 </div>
 <div class="progress" id="progress"></div>
 <div class="cursor-ring" id="cursorRing"></div>
@@ -753,7 +851,7 @@ body.loaded .beams{opacity:1}
         <span class="logo-sub">EVENTS</span>
       </span>
     </div>
-    <p class="hero-tag intro" style="--d:.45s" data-i18n="slogan">SEU EVENTO EM BOAS MÃOS</p>
+    <p class="hero-tag intro" style="--d:.45s"><span data-i18n="rot_prefix">STAFF COMPLETO PARA</span> <span class="rotator"><b class="gold-text" id="rotWord">SHOWS</b></span></p>
     <h1 class="intro" style="--d:.65s"><span class="gold-text" data-i18n="hero_title">Seu Evento em Boas Mãos</span></h1>
     <p class="hero-values intro" style="--d:.95s" data-i18n="values_html">PROFISSIONALISMO <span>•</span> AGILIDADE <span>•</span> CONFIANÇA</p>
     <div class="hero-actions intro" style="--d:1.15s">
@@ -966,6 +1064,38 @@ body.loaded .beams{opacity:1}
   <div class="lightbox-img" id="lightboxImg"></div>
 </div>
 
+<!-- =================== PERGUNTAS FREQUENTES =================== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="faq_eyebrow">Dúvidas</span>
+      <h2 class="section-title" data-i18n="faq_title">Perguntas <span class="gold-text">Frequentes</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal" style="transition-delay:0.00s">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="fq1">Com quanta antecedência devo contratar?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><div><p data-i18n="fa1">Quanto antes, melhor: assim garantimos a equipe ideal para a sua data. Mesmo assim, chame a gente no WhatsApp, porque sempre fazemos o possível para atender pedidos de última hora.</p></div></div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.08s">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="fq2">Posso contratar apenas um serviço?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><div><p data-i18n="fa2">Sim. Você pode contratar só uma função, como segurança ou recepção, ou montar uma equipe completa com todos os serviços.</p></div></div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.16s">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="fq3">Os profissionais trabalham uniformizados?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><div><p data-i18n="fa3">Sim. Nossa equipe trabalha identificada, uniformizada e com postura profissional, combinando com o padrão do seu evento.</p></div></div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.24s">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="fq4">Em quais cidades vocês atendem?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><div><p data-i18n="fa4">Informe a cidade do seu evento no orçamento ou no WhatsApp e confirmamos a disponibilidade da equipe para o local.</p></div></div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.32s">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="fq5">Como é calculado o orçamento?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><div><p data-i18n="fa5">O valor depende do tipo de evento, da duração, do local e da quantidade de profissionais. Envie os detalhes e montamos uma proposta sob medida, sem compromisso.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- =================== ORÇAMENTO =================== -->
 <section class="quote" id="orcamento">
   <div class="container">
@@ -1161,6 +1291,13 @@ const ES = {
   ft_desc:"Personal completo para eventos: cargadores, producción, limpieza, seguridad y recepción. Profesionalismo, agilidad y confianza.",
   rights:"Todos los derechos reservados.",
   wa_tip:"¡Contáctanos!",
+  rot_prefix:"PERSONAL COMPLETO PARA",
+  faq_eyebrow:"Dudas", faq_title:'Preguntas <span class="gold-text">Frecuentes</span>',
+  fq1:"¿Con cuánta anticipación debo contratar?", fa1:"Cuanto antes, mejor: así garantizamos el equipo ideal para tu fecha. Aun así, escríbenos por WhatsApp, porque siempre hacemos lo posible por atender pedidos de último momento.",
+  fq2:"¿Puedo contratar un solo servicio?", fa2:"Sí. Puedes contratar una sola función, como seguridad o recepción, o armar un equipo completo con todos los servicios.",
+  fq3:"¿Los profesionales trabajan uniformados?", fa3:"Sí. Nuestro equipo trabaja identificado, uniformado y con una actitud profesional, acorde al nivel de tu evento.",
+  fq4:"¿En qué ciudades trabajan?", fa4:"Indica la ciudad de tu evento en la cotización o por WhatsApp y confirmamos la disponibilidad del equipo para ese lugar.",
+  fq5:"¿Cómo se calcula la cotización?", fa5:"El valor depende del tipo de evento, la duración, el lugar y la cantidad de profesionales. Envíanos los detalles y armamos una propuesta a la medida, sin compromiso.",
   marquee:"CARGADORES <i>✦</i> PRODUCCIÓN <i>✦</i> LIMPIEZA <i>✦</i> SEGURIDAD <i>✦</i> RECEPCIÓN <i>✦</i>"
 };
 const META = {
@@ -1201,6 +1338,7 @@ function setLang(lang){
   document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.dataset.lang === LANG));
   applyWaLinks();
   try{ localStorage.setItem('vegas_lang', LANG); }catch(e){}
+  document.dispatchEvent(new Event('langchange'));
 }
 document.querySelectorAll('.lang-btn').forEach(b=> b.addEventListener('click', ()=> setLang(b.dataset.lang)));
 
@@ -1334,33 +1472,83 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
 });
 
 /* =========================================================
-   ABERTURA — desenha o logo e abre as cortinas
+   ABERTURA — assinatura, contagem e logo voando para o menu
    ========================================================= */
 (function(){
+  const body = document.body;
   const loader = document.getElementById('loader');
-  const bar = document.getElementById('ldBar');
+  const logo = document.getElementById('ldLogo');
+  const cnt = document.getElementById('ldCount');
+  const bar = document.getElementById('ldProgress');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){
+    loader.classList.add('gone'); body.classList.remove('is-loading'); body.classList.add('loaded','landed'); return;
+  }
   let seen = false; try{ seen = sessionStorage.getItem('vegas_intro') === '1'; }catch(e){}
-  const minTime = reduce ? 0 : (seen ? 900 : 2300);
-  const t0 = performance.now();
+  if(seen) loader.classList.add('quick');
+  const minTime = seen ? 1200 : 3100;
   let pageReady = document.readyState === 'complete';
   window.addEventListener('load', ()=> pageReady = true);
+  let t0, ended = false;
 
-  function finish(){
-    try{ sessionStorage.setItem('vegas_intro','1'); }catch(e){}
-    if(reduce){ loader.classList.add('gone'); document.body.classList.remove('is-loading'); document.body.classList.add('loaded'); return; }
-    loader.classList.add('done');
-    setTimeout(()=>{ loader.classList.add('open'); document.body.classList.add('loaded'); document.body.classList.remove('is-loading'); }, 550);
-    setTimeout(()=> loader.classList.add('gone'), 1800);
-  }
-  (function tick(){
+  function tick(){
     const el = performance.now() - t0;
-    // a barra avança com o tempo e só completa quando a página terminou de carregar (máx. 4s)
-    const p = Math.min(el / Math.max(minTime,1), pageReady ? 1 : .9);
+    const p = Math.min(el / minTime, pageReady ? 1 : .94);
+    cnt.textContent = Math.round(p * 100);
     bar.style.transform = `scaleX(${p})`;
-    if((el >= minTime && pageReady) || el > 4000){ bar.style.transform = 'scaleX(1)'; setTimeout(finish, 250); }
+    if((el >= minTime && pageReady) || el > minTime + 3500){ cnt.textContent = 100; bar.style.transform = 'scaleX(1)'; exit(); }
     else requestAnimationFrame(tick);
-  })();
+  }
+  function start(){
+    if(t0) return;
+    t0 = performance.now(); loader.classList.add('go'); requestAnimationFrame(tick);
+  }
+  function exit(){
+    if(ended) return; ended = true;
+    try{ sessionStorage.setItem('vegas_intro','1'); }catch(e){}
+    loader.classList.add('out');
+    setTimeout(()=>{
+      // o logo da abertura voa e encolhe até o logo do menu
+      const target = document.querySelector('.nav .logo-ring').getBoundingClientRect();
+      const src = logo.getBoundingClientRect();
+      const sc = target.width / src.width;
+      const dx = (target.left + target.width / 2) - (src.left + src.width / 2);
+      const dy = (target.top + target.height / 2) - (src.top + src.height / 2);
+      logo.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
+      loader.classList.add('open');
+    }, 380);
+    setTimeout(()=>{ body.classList.add('loaded'); body.classList.remove('is-loading'); }, 700);
+    setTimeout(()=>{ body.classList.add('landed'); loader.classList.add('land'); }, 1480);
+    setTimeout(()=> loader.classList.add('gone'), 1900);
+  }
+  // espera a fonte da assinatura (máx. 1,2s) para escrever "Vega's" com a letra certa
+  const font = (document.fonts && document.fonts.load) ? document.fonts.load('84px "Great Vibes"') : Promise.resolve();
+  Promise.race([font, new Promise(r => setTimeout(r, 1200))]).then(start, start);
+})();
+
+/* =========================================================
+   PALAVRAS QUE GIRAM NA CAPA
+   ========================================================= */
+(function(){
+  const WORDS = {
+    pt:['SHOWS','CASAMENTOS','EVENTOS CORPORATIVOS','FESTAS','FEIRAS E CONGRESSOS','FORMATURAS'],
+    es:['CONCIERTOS','BODAS','EVENTOS CORPORATIVOS','FIESTAS','FERIAS Y CONGRESOS','GRADUACIONES']
+  };
+  const w = document.getElementById('rotWord');
+  if(!w) return;
+  let i = 0;
+  const show = ()=> w.textContent = WORDS[LANG][i % WORDS[LANG].length];
+  document.addEventListener('langchange', show); show();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(()=>{
+    w.classList.add('out');
+    setTimeout(()=>{
+      i++; show();
+      w.classList.remove('out'); w.classList.add('in');
+      void w.offsetWidth;
+      w.classList.remove('in');
+    }, 450);
+  }, 2600);
 })();
 
 /* =========================================================
@@ -1447,6 +1635,17 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefe
     btn.addEventListener('mouseleave', ()=> btn.style.transform = '');
   });
 }
+
+/* =========================================================
+   PERGUNTAS FREQUENTES (abre uma por vez)
+   ========================================================= */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const item = btn.closest('.faq-item'), open = !item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+    if(open){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+  });
+});
 </script>
 </body>
 </html>
