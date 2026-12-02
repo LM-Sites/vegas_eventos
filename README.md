@@ -23,6 +23,16 @@ const CONFIG = {
 
 Essa troca atualiza todos os botões e links do site, além do formulário de orçamento, que envia os dados direto para o WhatsApp.
 
+## Idiomas (Português / Español)
+
+O site tem um seletor **PT | ES** no menu. O idioma é escolhido assim:
+
+1. `?lang=es` ou `?lang=pt` no link (ex.: `seusite.com/?lang=es`, útil para divulgar o link em espanhol);
+2. a última escolha do visitante (fica salva no navegador);
+3. o idioma do navegador (quem usa o navegador em espanhol já abre em espanhol).
+
+Os textos em português ficam no próprio HTML. Os textos em espanhol ficam no objeto `ES`, dentro do `<script>`. As mensagens do WhatsApp em espanhol ficam nos atributos `data-msg-es`.
+
 ## Fotos
 
 As fotos atuais são provisórias (Unsplash). Para trocar, substitua os links `https://images.unsplash.com/...` no `index.html` por fotos reais da equipe.
