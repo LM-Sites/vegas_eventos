@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vega's Events | Seu Evento em Boas Mãos</title>
-<meta name="description" content="Vega's Events — staff completo para eventos: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança.">
+<meta name="description" content="Vega's Events — staff completo para eventos em todo o Brasil e na América do Sul: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vega's Events">
 <meta property="og:title" content="Vega's Events | Seu Evento em Boas Mãos">
-<meta property="og:description" content="Staff completo para eventos: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança.">
+<meta property="og:description" content="Staff completo para eventos em todo o Brasil e na América do Sul: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança.">
 <meta property="og:url" content="https://vegaseventos.vercel.app/">
 <meta property="og:image" content="https://vegaseventos.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="640">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=80">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vega's Events", "url": "https://vegaseventos.vercel.app/", "logo": "https://vegaseventos.vercel.app/apple-touch-icon.png", "image": "https://vegaseventos.vercel.app/og-image.jpg", "slogan": "Seu evento em boas mãos", "description": "Staff completo para eventos: carregadores, produção, limpeza, segurança e recepção.", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-93228-7033", "contactType": "customer service", "email": "vkalleby989@gmail.com", "availableLanguage": ["Portuguese", "Spanish"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vega's Events", "url": "https://vegaseventos.vercel.app/", "logo": "https://vegaseventos.vercel.app/apple-touch-icon.png", "image": "https://vegaseventos.vercel.app/og-image.jpg", "slogan": "Seu evento em boas mãos", "description": "Staff completo para eventos em todo o Brasil e na América do Sul: carregadores, produção, limpeza, segurança e recepção.", "areaServed": [{"@type": "Country", "name": "Brasil"}, {"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Chile"}, {"@type": "Country", "name": "Paraguai"}, {"@type": "Country", "name": "Bolívia"}, {"@type": "Country", "name": "Colômbia"}], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-93228-7033", "contactType": "customer service", "email": "vkalleby989@gmail.com", "availableLanguage": ["Portuguese", "Spanish"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -994,6 +994,52 @@ html,body{overflow-x:hidden}
 .footer-credit-name{white-space:nowrap}
 .footer-credit-name strong{color:#a855f7;font-weight:700}
 @media (max-width:600px){.footer-bottom{flex-direction:column;gap:12px}.footer{padding-bottom:110px}}
+/* =========================================================
+   ONDE ATENDEMOS (mapa)
+   ========================================================= */
+.reach{background:radial-gradient(ellipse at 80% 40%,rgba(212,175,55,.1),transparent 55%),var(--black)}
+.reach-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.reach-sub{color:#d8d3c5;margin-top:20px;font-size:1.03rem}
+.reach-group{margin-top:30px}
+.reach-group h3{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.2em;color:var(--gold);margin-bottom:14px;text-transform:uppercase}
+.reach-flag{width:26px;height:1px;background:var(--gold-grad)}
+.places{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.place{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 10px;border-radius:50px;
+  border:1px solid rgba(212,175,55,.3);background:rgba(212,175,55,.05);
+  font-size:.82rem;font-weight:600;letter-spacing:.04em;color:#ece6d6;
+  transition:border-color .3s,background .3s,transform .35s var(--ease);
+}
+.place:hover{border-color:var(--gold-bright);background:rgba(212,175,55,.12);transform:translateY(-2px)}
+.place svg{width:15px;height:15px;color:var(--gold-bright);flex-shrink:0}
+.reach-note{margin:26px 0 24px;color:var(--muted);font-size:.9rem}
+.reach-map{margin:0;position:relative}
+.reach-map::before{
+  content:"";position:absolute;inset:8% 6%;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,215,0,.22),transparent 65%);filter:blur(30px);
+}
+.reach-zoom{
+  position:relative;z-index:1;display:block;width:100%;max-width:520px;margin:0 auto;padding:0;cursor:zoom-in;
+  border:1px solid rgba(212,175,55,.45);border-radius:18px;overflow:hidden;background:#000;
+  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 6px rgba(212,175,55,.06);
+  transition:transform .5s var(--ease),box-shadow .5s,border-color .4s;
+}
+.reach-zoom:hover{transform:translateY(-6px);border-color:var(--gold-bright);box-shadow:0 36px 80px rgba(0,0,0,.7),0 0 40px rgba(212,175,55,.25)}
+.reach-zoom img{width:100%;height:auto}
+.reach-zoom-hint{
+  position:absolute;left:14px;top:14px;padding:7px 14px;border-radius:50px;
+  background:rgba(10,10,10,.8);border:1px solid rgba(212,175,55,.5);color:var(--gold);
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+@media (hover:hover){.reach-zoom-hint{opacity:0;transition:opacity .3s}.reach-zoom:hover .reach-zoom-hint{opacity:1}}
+@media (max-width:900px){
+  .reach-grid{grid-template-columns:1fr;gap:44px}
+  .reach-map{order:-1}
+}
+@media (max-width:600px){
+  .place{font-size:.76rem;padding:7px 12px 7px 9px}
+  .reach-text .btn{width:100%}
+}
 </style>
 </head>
 <body class="is-loading">
@@ -1256,6 +1302,37 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
+<!-- =================== ONDE ATENDEMOS =================== -->
+<section class="reach" id="atendimento">
+  <div class="container reach-grid">
+    <div class="reach-text reveal left">
+      <span class="eyebrow" data-i18n="reach_eyebrow">Onde atendemos</span>
+      <h2 class="section-title" data-i18n="reach_title">Presente em todo o Brasil e na <span class="gold-text">América do Sul</span></h2>
+      <p class="reach-sub" data-i18n="reach_sub">Onde o seu evento acontecer, a Vega's Events vai até você. Levamos a nossa equipe para eventos em todo o Brasil e em países da América do Sul, com o mesmo padrão de qualidade.</p>
+
+      <div class="reach-group">
+        <h3><span class="reach-flag" aria-hidden="true"></span><span data-i18n="reach_br">Brasil</span></h3>
+        <ul class="places"><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Amazonas</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Ceará</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bahia</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Sergipe</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Mato Grosso</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Brasília</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Goiânia</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>São Paulo</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Rio de Janeiro</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Rio Grande do Sul</span></li></ul>
+      </div>
+      <div class="reach-group">
+        <h3><span class="reach-flag" aria-hidden="true"></span><span data-i18n="reach_sa">América do Sul</span></h3>
+        <ul class="places"><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="pl_1">Argentina</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="pl_2">Chile</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="pl_3">Paraguai</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="pl_4">Bolívia</span></li><li class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="pl_5">Colômbia</span></li></ul>
+      </div>
+      <p class="reach-note" data-i18n="reach_note">Sua cidade não está na lista? Fale com a gente: atendemos em todo o Brasil e na América do Sul.</p>
+      <a href="#" class="btn btn-gold js-wa" data-msg="Olá, Vega's Events! Gostaria de saber sobre atendimento na minha cidade." data-msg-es="¡Hola, Vega's Events! Me gustaría saber si atienden en mi ciudad."><span data-i18n="reach_btn">Consultar minha cidade</span></a>
+    </div>
+
+    <figure class="reach-map reveal right">
+      <button type="button" class="reach-zoom" data-img="mapa-atendimento.webp" aria-label="Ampliar o mapa de atendimento">
+        <img src="mapa-atendimento.webp" srcset="mapa-atendimento-sm.webp 549w, mapa-atendimento.webp 1098w" sizes="(max-width:900px) 92vw, 520px"
+             width="1098" height="1280" loading="lazy" decoding="async"
+             alt="Mapa da América do Sul com os locais atendidos pela Vega's Events no Brasil e em outros países">
+        <span class="reach-zoom-hint" data-i18n="reach_zoom">Toque para ampliar</span>
+      </button>
+    </figure>
+  </div>
+</section>
+
 <!-- =================== COMO FUNCIONA =================== -->
 <section class="steps" id="como-funciona">
   <div class="container">
@@ -1369,8 +1446,8 @@ html,body{overflow-x:hidden}
         <div class="faq-a"><div><p data-i18n="fa3">Sim. Nossa equipe trabalha identificada, uniformizada e com postura profissional, combinando com o padrão do seu evento.</p></div></div>
       </div>
       <div class="faq-item reveal" style="transition-delay:0.24s">
-        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq4">Em quais cidades vocês atendem?</span><span class="faq-icon"></span></button>
-        <div class="faq-a"><div><p data-i18n="fa4">Informe a cidade do seu evento no orçamento ou no WhatsApp e confirmamos a disponibilidade da equipe para o local.</p></div></div>
+        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq4">Vocês atendem fora de São Paulo?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><div><p data-i18n="fa4">Sim! Atendemos em todo o Brasil e em países da América do Sul, como Argentina, Chile, Paraguai, Bolívia e Colômbia. Informe a cidade do seu evento no orçamento ou no WhatsApp e organizamos a equipe para o local.</p></div></div>
       </div>
       <div class="faq-item reveal" style="transition-delay:0.32s">
         <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq5">Como é calculado o orçamento?</span><span class="faq-icon"></span></button>
@@ -1480,6 +1557,7 @@ html,body{overflow-x:hidden}
           <li><a href="#servicos" data-i18n="nav_services">Serviços</a></li>
           <li><a href="#como-funciona" data-i18n="nav_how">Como Funciona</a></li>
           <li><a href="#galeria" data-i18n="nav_gallery">Galeria</a></li>
+          <li><a href="#atendimento" data-i18n="ft_reach">Onde Atendemos</a></li>
           <li><a href="#faq" data-i18n="ft_faq">Perguntas Frequentes</a></li>
           <li><a href="#orcamento" data-i18n="nav_quote">Orçamento</a></li>
         </ul>

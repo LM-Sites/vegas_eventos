@@ -70,6 +70,13 @@ const ES = {
   wa_tip:"¡Contáctanos!",
   skip:"Saltar al contenido",
   made_by:"hecho por",
+  reach_eyebrow:"Dónde trabajamos",
+  reach_title:'Presentes en todo Brasil y en <span class="gold-text">América del Sur</span>',
+  reach_sub:"Donde sea tu evento, Vega's Events va hasta ti. Llevamos a nuestro equipo a eventos en todo Brasil y en países de América del Sur, con el mismo nivel de calidad.",
+  reach_br:"Brasil", reach_sa:"América del Sur",
+  pl_1:"Argentina", pl_2:"Chile", pl_3:"Paraguay", pl_4:"Bolivia", pl_5:"Colombia",
+  reach_note:"¿Tu ciudad no está en la lista? Escríbenos: trabajamos en todo Brasil y en América del Sur.",
+  reach_btn:"Consultar mi ciudad", reach_zoom:"Toca para ampliar", ft_reach:"Dónde Trabajamos",
   rot_prefix:"PERSONAL COMPLETO PARA",
   types_title:"ATENDEMOS TODO TIPO DE EVENTO",
   ty1:"Conciertos", ty2:"Bodas", ty3:"Corporativos", ty4:"Fiestas", ty5:"Graduaciones", ty6:"Ferias",
@@ -89,13 +96,13 @@ const ES = {
   fq1:"¿Con cuánta anticipación debo contratar?", fa1:"Cuanto antes, mejor: así garantizamos el equipo ideal para tu fecha. Aun así, escríbenos por WhatsApp, porque siempre hacemos lo posible por atender pedidos de último momento.",
   fq2:"¿Puedo contratar un solo servicio?", fa2:"Sí. Puedes contratar una sola función, como seguridad o recepción, o armar un equipo completo con todos los servicios.",
   fq3:"¿Los profesionales trabajan uniformados?", fa3:"Sí. Nuestro equipo trabaja identificado, uniformado y con una actitud profesional, acorde al nivel de tu evento.",
-  fq4:"¿En qué ciudades trabajan?", fa4:"Indica la ciudad de tu evento en la cotización o por WhatsApp y confirmamos la disponibilidad del equipo para ese lugar.",
+  fq4:"¿Atienden fuera de São Paulo?", fa4:"¡Sí! Trabajamos en todo Brasil y en países de América del Sur, como Argentina, Chile, Paraguay, Bolivia y Colombia. Indica la ciudad de tu evento en la cotización o por WhatsApp y organizamos el equipo para ese lugar.",
   fq5:"¿Cómo se calcula la cotización?", fa5:"El valor depende del tipo de evento, la duración, el lugar y la cantidad de profesionales. Envíanos los detalles y armamos una propuesta a la medida, sin compromiso.",
   marquee:"CARGADORES <i>✦</i> PRODUCCIÓN <i>✦</i> LIMPIEZA <i>✦</i> SEGURIDAD <i>✦</i> RECEPCIÓN <i>✦</i>"
 };
 const META = {
-  pt:{title:"Vega's Events | Seu Evento em Boas Mãos", desc:"Vega's Events — staff completo para eventos: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança."},
-  es:{title:"Vega's Events | Tu Evento en Buenas Manos", desc:"Vega's Events — personal completo para eventos: cargadores, producción, limpieza, seguridad y recepción. Profesionalismo, agilidad y confianza."}
+  pt:{title:"Vega's Events | Seu Evento em Boas Mãos", desc:"Vega's Events — staff completo para eventos em todo o Brasil e na América do Sul: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança."},
+  es:{title:"Vega's Events | Tu Evento en Buenas Manos", desc:"Vega's Events — personal completo para eventos en todo Brasil y América del Sur: cargadores, producción, limpieza, seguridad y recepción. Profesionalismo, agilidad y confianza."}
 };
 const FORM_TXT = {
   pt:{head:"Solicitação de Orçamento — Vega's Events", name:"Nome", type:"Tipo de evento", date:"Data", city:"Cidade", qty:"Qtd. de profissionais", whats:"WhatsApp", services:"Serviços", none:"A definir"},
@@ -534,3 +541,8 @@ document.querySelectorAll('.faq-q').forEach(btn=>{
   },{rootMargin:'100px 0px'});
   document.querySelectorAll('.hero, .marquee, .steps, .cta, .services, .why').forEach(el=> pio.observe(el));
 })();
+
+/* =========================================================
+   MAPA: abre ampliado no mesmo visualizador da galeria
+   ========================================================= */
+document.querySelectorAll('.reach-zoom').forEach(btn=> btn.addEventListener('click', ()=> openLb(btn)));
