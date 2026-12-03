@@ -76,14 +76,13 @@ const ES = {
   reach_br:"Brasil", reach_sa:"América del Sur",
   pl_1:"Argentina", pl_2:"Bolivia", pl_3:"Chile", pl_4:"Colombia", pl_5:"Ecuador", pl_6:"Guyana", pl_7:"Paraguay", pl_8:"Perú", pl_9:"Surinam", pl_10:"Uruguay", pl_11:"Venezuela",
   reach_note:"¿Tu ciudad no está en la lista? Escríbenos: trabajamos en todo Brasil y en América del Sur.",
-  reach_btn:"Consultar mi ciudad", reach_zoom:"Toca para ampliar", ft_reach:"Dónde Trabajamos",
+  reach_btn:"Consultar mi ciudad", ft_reach:"Dónde Trabajamos",
   rot_prefix:"PERSONAL COMPLETO PARA",
   types_title:"ATENDEMOS TODO TIPO DE EVENTO",
   ty1:"Conciertos", ty2:"Bodas", ty3:"Corporativos", ty4:"Fiestas", ty5:"Graduaciones", ty6:"Ferias",
   why_eyebrow:"Diferenciales", why_title:'¿Por qué elegir <span class="gold-text">Vega\'s</span>?',
   w1_t:"Equipo capacitado", w1_d:"Profesionales preparados para cada función, con buena actitud y educación.",
   w2_t:"Puntualidad", w2_d:"Llegamos a la hora acordada y seguimos el cronograma de tu evento.",
-  w3_t:"Uniformados", w3_d:"Equipo identificado y con una presentación impecable de principio a fin.",
   w4_t:"Equipo a la medida", w4_d:"La cantidad justa de profesionales según el tamaño de tu evento.",
   w5_t:"Atención rápida", w5_d:"Cotización directa por WhatsApp, sin trámites ni complicaciones.",
   w6_t:"Todo en un solo lugar", w6_d:"Cargadores, producción, limpieza, seguridad y recepción con un único contacto.",
@@ -542,7 +541,3 @@ document.querySelectorAll('.faq-q').forEach(btn=>{
   document.querySelectorAll('.hero, .marquee, .steps, .cta, .services, .why').forEach(el=> pio.observe(el));
 })();
 
-/* =========================================================
-   MAPA: abre ampliado no mesmo visualizador da galeria
-   ========================================================= */
-document.querySelectorAll('.reach-zoom').forEach(btn=> btn.addEventListener('click', ()=> openLb(btn)));
