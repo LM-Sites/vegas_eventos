@@ -72,9 +72,9 @@ const ES = {
   made_by:"hecho por",
   reach_eyebrow:"Dónde trabajamos",
   reach_title:'Presentes en todo Brasil y en <span class="gold-text">América del Sur</span>',
-  reach_sub:"Donde sea tu evento, Vega's Events va hasta ti. Llevamos a nuestro equipo a eventos en todo Brasil y en países de América del Sur, con el mismo nivel de calidad.",
+  reach_sub:"Donde sea tu evento, Vega's Events va hasta ti. Llevamos a nuestro equipo a eventos en todo Brasil y en todos los países de América del Sur, con el mismo nivel de calidad.",
   reach_br:"Brasil", reach_sa:"América del Sur",
-  pl_1:"Argentina", pl_2:"Chile", pl_3:"Paraguay", pl_4:"Bolivia", pl_5:"Colombia",
+  pl_1:"Argentina", pl_2:"Bolivia", pl_3:"Chile", pl_4:"Colombia", pl_5:"Ecuador", pl_6:"Guyana", pl_7:"Paraguay", pl_8:"Perú", pl_9:"Surinam", pl_10:"Uruguay", pl_11:"Venezuela",
   reach_note:"¿Tu ciudad no está en la lista? Escríbenos: trabajamos en todo Brasil y en América del Sur.",
   reach_btn:"Consultar mi ciudad", reach_zoom:"Toca para ampliar", ft_reach:"Dónde Trabajamos",
   rot_prefix:"PERSONAL COMPLETO PARA",
@@ -96,7 +96,7 @@ const ES = {
   fq1:"¿Con cuánta anticipación debo contratar?", fa1:"Cuanto antes, mejor: así garantizamos el equipo ideal para tu fecha. Aun así, escríbenos por WhatsApp, porque siempre hacemos lo posible por atender pedidos de último momento.",
   fq2:"¿Puedo contratar un solo servicio?", fa2:"Sí. Puedes contratar una sola función, como seguridad o recepción, o armar un equipo completo con todos los servicios.",
   fq3:"¿Los profesionales trabajan uniformados?", fa3:"Sí. Nuestro equipo trabaja identificado, uniformado y con una actitud profesional, acorde al nivel de tu evento.",
-  fq4:"¿Atienden fuera de São Paulo?", fa4:"¡Sí! Trabajamos en todo Brasil y en países de América del Sur, como Argentina, Chile, Paraguay, Bolivia y Colombia. Indica la ciudad de tu evento en la cotización o por WhatsApp y organizamos el equipo para ese lugar.",
+  fq4:"¿Atienden fuera de São Paulo?", fa4:"¡Sí! Trabajamos en todo Brasil y en todos los países de América del Sur. Indica la ciudad de tu evento en la cotización o por WhatsApp y organizamos el equipo para ese lugar.",
   fq5:"¿Cómo se calcula la cotización?", fa5:"El valor depende del tipo de evento, la duración, el lugar y la cantidad de profesionales. Envíanos los detalles y armamos una propuesta a la medida, sin compromiso.",
   marquee:"CARGADORES <i>✦</i> PRODUCCIÓN <i>✦</i> LIMPIEZA <i>✦</i> SEGURIDAD <i>✦</i> RECEPCIÓN <i>✦</i>"
 };
