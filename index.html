@@ -936,6 +936,44 @@ body.loaded .beams{opacity:1}
   .intro,.wa-float{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
   .about-img,.g-item.reveal{clip-path:none!important}
 }
+/* =========================================================
+   DESEMPENHO + CORREÇÃO DE LARGURA NO CELULAR
+   ========================================================= */
+/* nada pode passar da largura da tela (era o que tirava a abertura do centro) */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+/* brilho contínuo só no título principal; nos outros dourados fica estático */
+.gold-text{animation:none}
+.hero h1 .gold-text{animation:shine-text 6s linear infinite}
+/* brilho do círculo fixo (antes animava a sombra o tempo todo) */
+.logo-xl .logo-ring{animation:none;box-shadow:0 0 70px rgba(212,175,55,.32),inset 0 0 50px rgba(212,175,55,.08)}
+/* tom dourado da capa sem "mistura de cores" (muito pesada sobre a foto animada) */
+.hero::after{mix-blend-mode:normal;background:linear-gradient(180deg,rgba(156,122,30,.18),rgba(10,10,10,0) 55%)}
+.hero-bg{filter:sepia(.35) saturate(1.15) brightness(.85);will-change:transform}
+.beams{mix-blend-mode:normal}
+.beams i{filter:none}
+.sparkles i{box-shadow:none;background:radial-gradient(circle,#FFE680 0 30%,rgba(255,215,0,0) 70%);width:6px;height:6px}
+/* reflexo dos botões dourados: contínuo só nos botões da capa, nos outros ao passar o mouse */
+.btn-gold::after{animation:none}
+.btn-gold:hover::after{animation:sweep 1.1s ease-in-out}
+.hero-actions .btn-gold::after{animation:sweep 3.5s ease-in-out infinite}
+/* pausa tudo que está fora da tela */
+.anim-paused,.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
+
+/* celular e tablet: versões leves dos efeitos */
+@media (max-width:900px),(hover:none){
+  .nav::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,10,.96)}
+  .beams,.cta-box::after{display:none}
+  .hero-bg{animation:none;inset:0}
+  .intro,body.loaded .intro{filter:none!important}
+  .step-num::after{animation:none}
+  .service-photo,.g-photo{filter:none}
+  .service{will-change:auto}
+  .reveal.left,.reveal.right{transform:translateY(30px)}
+  .reveal.left.visible,.reveal.right.visible{transform:none}
+  .marquee-track{animation-duration:30s}
+  .wa-float::before{animation-duration:2.6s}
+}
 </style>
 </head>
 <body class="is-loading">

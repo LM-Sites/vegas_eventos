@@ -207,7 +207,7 @@ document.querySelectorAll('.count').forEach(el=>countIO.observe(el));
 
 // Partículas douradas no hero
 const sp = document.getElementById('sparkles');
-const n = window.innerWidth < 600 ? 18 : 40;
+const n = matchMedia('(max-width:900px), (hover:none)').matches ? 8 : 26;
 for(let i=0;i<n;i++){
   const s = document.createElement('i');
   s.style.left = Math.random()*100 + '%';
@@ -329,17 +329,15 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
   }
   let seen = false; try{ seen = sessionStorage.getItem('vegas_intro') === '1'; }catch(e){}
   if(seen) loader.classList.add('quick');
-  const minTime = seen ? 1200 : 3100;
-  let pageReady = document.readyState === 'complete';
-  window.addEventListener('load', ()=> pageReady = true);
+  const minTime = seen ? 900 : 2700;
   let t0, ended = false;
 
   function tick(){
     const el = performance.now() - t0;
-    const p = Math.min(el / minTime, pageReady ? 1 : .94);
+    const p = Math.min(el / minTime, 1);
     cnt.textContent = Math.round(p * 100);
     bar.style.transform = `scaleX(${p})`;
-    if((el >= minTime && pageReady) || el > minTime + 3500){ cnt.textContent = 100; bar.style.transform = 'scaleX(1)'; exit(); }
+    if(el >= minTime){ cnt.textContent = 100; bar.style.transform = 'scaleX(1)'; exit(); }
     else requestAnimationFrame(tick);
   }
   function start(){
@@ -402,10 +400,15 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
   const bg = document.getElementById('heroParallax');
   const content = document.getElementById('heroContent');
   let ticking = false;
+  // parallax só no computador: no celular pesa na rolagem
+  const parallax = matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let docH = document.documentElement.scrollHeight - innerHeight;
+  window.addEventListener('resize', ()=> docH = document.documentElement.scrollHeight - innerHeight, {passive:true});
+  window.addEventListener('load', ()=> docH = document.documentElement.scrollHeight - innerHeight);
   function update(){
-    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    if(y < innerHeight * 1.2){
+    const y = window.scrollY;
+    prog.style.transform = `scaleX(${docH > 0 ? Math.min(y / docH, 1) : 0})`;
+    if(parallax && y < innerHeight * 1.2){
       bg.style.transform = `translate3d(0,${y * .35}px,0)`;
       content.style.transform = `translate3d(0,${y * .18}px,0)`;
       content.style.opacity = Math.max(1 - y / (innerHeight * .75), 0);
@@ -440,13 +443,17 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
 if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   const ring = document.getElementById('cursorRing');
   let mx = -100, my = -100, rx = -100, ry = -100;
-  window.addEventListener('mousemove', e=>{ mx = e.clientX; my = e.clientY; ring.classList.add('on'); }, {passive:true});
-  document.addEventListener('mouseleave', ()=> ring.classList.remove('on'));
-  (function loop(){
+  let running = false;
+  function loop(){
     rx += (mx - rx) * .18; ry += (my - ry) * .18;
     ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    requestAnimationFrame(loop);
-  })();
+    if(Math.abs(mx - rx) > .3 || Math.abs(my - ry) > .3) requestAnimationFrame(loop); else running = false;
+  }
+  window.addEventListener('mousemove', e=>{
+    mx = e.clientX; my = e.clientY; ring.classList.add('on');
+    if(!running){ running = true; requestAnimationFrame(loop); }
+  }, {passive:true});
+  document.addEventListener('mouseleave', ()=> ring.classList.remove('on'));
   document.querySelectorAll('a,button,.g-item,.lang-btn,input,select').forEach(el=>{
     el.addEventListener('mouseenter', ()=> ring.classList.add('hover'));
     el.addEventListener('mouseleave', ()=> ring.classList.remove('hover'));
@@ -517,4 +524,15 @@ document.querySelectorAll('.faq-q').forEach(btn=>{
     entries.forEach(e=>{ if(e.isIntersecting){ load(map.get(e.target)); lio.unobserve(e.target); } });
   },{rootMargin:'600px 0px'});
   map.forEach((_, card)=> lio.observe(card));
+})();
+
+/* =========================================================
+   DESEMPENHO: pausa animações das partes fora da tela
+   ========================================================= */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  const pio = new IntersectionObserver(entries=>{
+    entries.forEach(e=> e.target.classList.toggle('anim-paused', !e.isIntersecting));
+  },{rootMargin:'100px 0px'});
+  document.querySelectorAll('.hero, .marquee, .steps, .cta, .services, .why').forEach(el=> pio.observe(el));
 })();
