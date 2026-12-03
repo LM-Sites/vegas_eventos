@@ -69,6 +69,7 @@ const ES = {
   rights:"Todos los derechos reservados.",
   wa_tip:"¡Contáctanos!",
   skip:"Saltar al contenido",
+  made_by:"hecho por",
   rot_prefix:"PERSONAL COMPLETO PARA",
   types_title:"ATENDEMOS TODO TIPO DE EVENTO",
   ty1:"Conciertos", ty2:"Bodas", ty3:"Corporativos", ty4:"Fiestas", ty5:"Graduaciones", ty6:"Ferias",

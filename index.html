@@ -983,6 +983,17 @@ html,body{overflow-x:hidden}
   .marquee-track{animation-duration:30s}
   .wa-float::before{animation-duration:2.6s}
 }
+/* =========================================================
+   CRÉDITO — feito por Cormax Dev
+   ========================================================= */
+.footer-bottom{align-items:center}
+.footer-credit{display:inline-flex;align-items:center;gap:.4rem;color:#a39d8f;opacity:.78;transition:opacity .25s}
+.footer-credit:hover{opacity:1}
+.footer-credit-logo{width:20px;height:auto;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 6px rgba(168,85,247,.45));transition:transform .25s}
+.footer-credit:hover .footer-credit-logo{transform:scale(1.08)}
+.footer-credit-name{white-space:nowrap}
+.footer-credit-name strong{color:#a855f7;font-weight:700}
+@media (max-width:600px){.footer-bottom{flex-direction:column;gap:12px}.footer{padding-bottom:110px}}
 </style>
 </head>
 <body class="is-loading">
@@ -1492,6 +1503,7 @@ html,body{overflow-x:hidden}
 
     <div class="footer-bottom">
       <span>© <span id="year"></span> Vega's Events. <span data-i18n="rights">Todos os direitos reservados.</span></span>
+      <a href="https://cormaxdev.com" target="_blank" rel="noopener noreferrer" class="footer-credit"><span data-i18n="made_by">feito por</span> <img src="cormax-dev.webp" alt="Cormax Dev" class="footer-credit-logo" width="20" height="18" loading="lazy" decoding="async"><span class="footer-credit-name"><strong>Cormax</strong> Dev</span></a>
       <span data-i18n="values_plain">PROFISSIONALISMO • AGILIDADE • CONFIANÇA</span>
     </div>
   </div>
