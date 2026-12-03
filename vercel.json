@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(og-image.jpg|apple-touch-icon.png|favicon.png)",
+      "source": "/(og-vegas.jpg|og-image.jpg|apple-touch-icon.png|favicon.png|cormax-dev.webp|mapa-atendimento.webp|mapa-atendimento-sm.webp)",
       "headers": [
         { "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" },
         { "key": "Cache-Control", "value": "public, max-age=604800" }
