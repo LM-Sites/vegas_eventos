@@ -14,8 +14,8 @@ No final do `index.html`, procure o bloco `CONFIG` e troque:
 
 ```js
 const CONFIG = {
-  WHATSAPP: "5500000000000",          // 55 + DDD + número, só números
-  WHATSAPP_EXIBICAO: "(00) 00000-0000",
+  WHATSAPP: "5511932287033",          // 55 + DDD + número, só números
+  WHATSAPP_EXIBICAO: "(11) 93228-7033",
   INSTAGRAM: "vegasevents",           // sem o @
   EMAIL: "contato@vegasevents.com.br"
 };
