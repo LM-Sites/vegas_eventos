@@ -442,22 +442,19 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
    ========================================================= */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   const ring = document.getElementById('cursorRing');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  let running = false;
-  function loop(){
-    rx += (mx - rx) * .18; ry += (my - ry) * .18;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    if(Math.abs(mx - rx) > .3 || Math.abs(my - ry) > .3) requestAnimationFrame(loop); else running = false;
-  }
-  window.addEventListener('mousemove', e=>{
-    mx = e.clientX; my = e.clientY; ring.classList.add('on');
-    if(!running){ running = true; requestAnimationFrame(loop); }
+  // segue o mouse sem atraso: posição atualizada uma vez por quadro, direto onde o mouse está
+  let x = 0, y = 0, queued = false;
+  const paint = ()=>{ ring.style.transform = `translate3d(${x}px,${y}px,0)`; queued = false; };
+  window.addEventListener('pointermove', e=>{
+    if(e.pointerType && e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    ring.classList.add('on');
+    if(!queued){ queued = true; requestAnimationFrame(paint); }
   }, {passive:true});
   document.addEventListener('mouseleave', ()=> ring.classList.remove('on'));
-  document.querySelectorAll('a,button,.g-item,.lang-btn,input,select').forEach(el=>{
-    el.addEventListener('mouseenter', ()=> ring.classList.add('hover'));
-    el.addEventListener('mouseleave', ()=> ring.classList.remove('hover'));
-  });
+  // cresce sobre itens clicáveis (um único ouvinte para a página toda)
+  const HOVER = 'a,button,.g-item,.lang-btn,input,select,label.chip';
+  document.addEventListener('mouseover', e=> ring.classList.toggle('hover', !!e.target.closest(HOVER)), {passive:true});
 
   document.querySelectorAll('.service').forEach(card=>{
     card.addEventListener('mousemove', e=>{
