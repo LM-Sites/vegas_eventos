@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +21,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=80">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vega's Events", "url": "https://vegaseventos.vercel.app/", "logo": "https://vegaseventos.vercel.app/apple-touch-icon.png", "image": "https://vegaseventos.vercel.app/og-image.jpg", "slogan": "Seu evento em boas mãos", "description": "Staff completo para eventos: carregadores, produção, limpeza, segurança e recepção.", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-93228-7033", "contactType": "customer service", "availableLanguage": ["Portuguese", "Spanish"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -728,6 +729,25 @@ section{position:relative;padding:110px 0}
 }
 
 /* =========================================================
+   SEM JAVASCRIPT: mostra tudo direto, sem abertura
+   ========================================================= */
+.no-js #loader,.no-js .cursor-ring,.no-js .to-top{display:none!important}
+.no-js body{overflow:auto!important}
+.no-js .intro,.no-js .reveal,.no-js .nav .logo,.no-js .nav .nav-links,.no-js .nav .lang,.no-js .nav .burger,.no-js .wa-float{
+  opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important}
+.no-js .g-item.reveal .g-photo{transform:none}
+
+/* =========================================================
+   ACESSIBILIDADE + NAVEGAÇÃO
+   ========================================================= */
+section[id]{scroll-margin-top:72px}
+.skip{position:fixed;left:16px;top:-60px;z-index:2000;background:var(--gold);color:var(--black);padding:10px 18px;border-radius:8px;font-weight:700;font-size:.85rem;transition:top .3s}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+.g-item:focus-visible{outline-offset:-3px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* =========================================================
    ABERTURA — assinatura dourada + logo voando para o menu
    ========================================================= */
 body.is-loading{overflow:hidden}
@@ -919,6 +939,7 @@ body.loaded .beams{opacity:1}
 </style>
 </head>
 <body class="is-loading">
+<a class="skip" href="#sobre" data-i18n="skip">Pular para o conteúdo</a>
 
 <!-- =================== ABERTURA =================== -->
 <div id="loader" aria-hidden="true">
@@ -960,7 +981,7 @@ body.loaded .beams{opacity:1}
         <span class="logo-sub">EVENTS</span>
       </span>
     </a>
-    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
       <li><a href="#servicos" data-i18n="nav_services">Serviços</a></li>
@@ -1061,7 +1082,7 @@ body.loaded .beams{opacity:1}
     <div class="services-grid">
       <!-- CARREGADORES -->
       <article class="service reveal" style="transition-delay:.05s">
-        <div class="service-photo" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l3 13"/><circle cx="9" cy="19" r="2"/><path d="M11 19h9"/><rect x="10" y="8" width="7" height="7" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/></svg>
@@ -1073,7 +1094,7 @@ body.loaded .beams{opacity:1}
 
       <!-- PRODUÇÃO -->
       <article class="service reveal" style="transition-delay:.15s">
-        <div class="service-photo" style="background-image:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1085,7 +1106,7 @@ body.loaded .beams{opacity:1}
 
       <!-- LIMPEZA -->
       <article class="service reveal" style="transition-delay:.25s">
-        <div class="service-photo" style="background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m19 3-7.5 7.5"/><path d="M13.5 12.5 11.5 10.5a2 2 0 0 0-2.8 0L4 15l5 5 4.5-4.7a2 2 0 0 0 0-2.8z"/><path d="m6.5 17.5 2-2"/><path d="m4 15 5 5"/><path d="M17 15h.01M20 18h.01M19 13h.01"/></svg>
@@ -1097,7 +1118,7 @@ body.loaded .beams{opacity:1}
 
       <!-- SEGURANÇA -->
       <article class="service reveal" style="transition-delay:.35s">
-        <div class="service-photo" style="background-image:url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -1109,7 +1130,7 @@ body.loaded .beams{opacity:1}
 
       <!-- RECEPÇÃO -->
       <article class="service reveal" style="transition-delay:.45s">
-        <div class="service-photo" style="background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="5" cy="9" r="2"/><path d="M1.5 19v-1a3 3 0 0 1 3-3"/><circle cx="19" cy="9" r="2"/><path d="M22.5 19v-1a3 3 0 0 0-3-3"/></svg>
@@ -1214,43 +1235,43 @@ body.loaded .beams{opacity:1}
     </div>
     <div class="gallery-grid">
       <div class="g-item tall reveal" style="--gd:0.00s" data-img="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80')"></div>
         <div class="g-caption" data-i18n="g1"><small>Shows</small>Grandes Palcos</div>
       </div>
       <div class="g-item wide reveal" style="--gd:0.12s" data-img="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80')"></div>
         <div class="g-caption" data-i18n="g2"><small>Corporativo</small>Congressos e Palestras</div>
       </div>
       <div class="g-item reveal" style="--gd:0.24s" data-img="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=700&q=80')"></div>
         <div class="g-caption" data-i18n="g3"><small>Casamentos</small>Recepção</div>
       </div>
       <div class="g-item reveal" style="--gd:0.36s" data-img="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80')"></div>
         <div class="g-caption" data-i18n="g4"><small>Festas</small>Noites Inesquecíveis</div>
       </div>
       <div class="g-item tall reveal" style="--gd:0.00s" data-img="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80')"></div>
         <div class="g-caption" data-i18n="g5"><small>Celebrações</small>Festas Privadas</div>
       </div>
       <div class="g-item reveal" style="--gd:0.12s" data-img="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80')"></div>
         <div class="g-caption" data-i18n="g6"><small>Festivais</small>Montagem</div>
       </div>
       <div class="g-item wide reveal" style="--gd:0.24s" data-img="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80')"></div>
         <div class="g-caption" data-i18n="g7"><small>Eventos de Gala</small>Salões e Banquetes</div>
       </div>
       <div class="g-item reveal" style="--gd:0.36s" data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80')"></div>
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80')"></div>
         <div class="g-caption" data-i18n="g8"><small>Shows</small>Bastidores</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">✕</button>
+<div class="lightbox" id="lightbox" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar">✕</button>
   <div class="lightbox-img" id="lightboxImg"></div>
 </div>
 
@@ -1278,23 +1299,23 @@ body.loaded .beams{opacity:1}
     </div>
     <div class="faq-list">
       <div class="faq-item reveal" style="transition-delay:0.00s">
-        <button class="faq-q" aria-expanded="false"><span data-i18n="fq1">Com quanta antecedência devo contratar?</span><span class="faq-icon"></span></button>
+        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq1">Com quanta antecedência devo contratar?</span><span class="faq-icon"></span></button>
         <div class="faq-a"><div><p data-i18n="fa1">Quanto antes, melhor: assim garantimos a equipe ideal para a sua data. Mesmo assim, chame a gente no WhatsApp, porque sempre fazemos o possível para atender pedidos de última hora.</p></div></div>
       </div>
       <div class="faq-item reveal" style="transition-delay:0.08s">
-        <button class="faq-q" aria-expanded="false"><span data-i18n="fq2">Posso contratar apenas um serviço?</span><span class="faq-icon"></span></button>
+        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq2">Posso contratar apenas um serviço?</span><span class="faq-icon"></span></button>
         <div class="faq-a"><div><p data-i18n="fa2">Sim. Você pode contratar só uma função, como segurança ou recepção, ou montar uma equipe completa com todos os serviços.</p></div></div>
       </div>
       <div class="faq-item reveal" style="transition-delay:0.16s">
-        <button class="faq-q" aria-expanded="false"><span data-i18n="fq3">Os profissionais trabalham uniformizados?</span><span class="faq-icon"></span></button>
+        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq3">Os profissionais trabalham uniformizados?</span><span class="faq-icon"></span></button>
         <div class="faq-a"><div><p data-i18n="fa3">Sim. Nossa equipe trabalha identificada, uniformizada e com postura profissional, combinando com o padrão do seu evento.</p></div></div>
       </div>
       <div class="faq-item reveal" style="transition-delay:0.24s">
-        <button class="faq-q" aria-expanded="false"><span data-i18n="fq4">Em quais cidades vocês atendem?</span><span class="faq-icon"></span></button>
+        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq4">Em quais cidades vocês atendem?</span><span class="faq-icon"></span></button>
         <div class="faq-a"><div><p data-i18n="fa4">Informe a cidade do seu evento no orçamento ou no WhatsApp e confirmamos a disponibilidade da equipe para o local.</p></div></div>
       </div>
       <div class="faq-item reveal" style="transition-delay:0.32s">
-        <button class="faq-q" aria-expanded="false"><span data-i18n="fq5">Como é calculado o orçamento?</span><span class="faq-icon"></span></button>
+        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="fq5">Como é calculado o orçamento?</span><span class="faq-icon"></span></button>
         <div class="faq-a"><div><p data-i18n="fa5">O valor depende do tipo de evento, da duração, do local e da quantidade de profissionais. Envie os detalhes e montamos uma proposta sob medida, sem compromisso.</p></div></div>
       </div>
     </div>
@@ -1316,11 +1337,12 @@ body.loaded .beams{opacity:1}
         </ul>
       </div>
 
-      <form class="quote-form" id="quoteForm" novalidate>
+      <form class="quote-form" id="quoteForm" novalidate autocomplete="on">
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-grid">
           <div class="field full">
             <label for="nome" data-i18n="f_name">Nome</label>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" data-i18n-ph="ph_name" required>
+            <input type="text" id="nome" name="nome" maxlength="80" autocomplete="name" placeholder="Seu nome completo" data-i18n-ph="ph_name" required>
           </div>
           <div class="field">
             <label for="tipo" data-i18n="f_type">Tipo de evento</label>
@@ -1341,15 +1363,15 @@ body.loaded .beams{opacity:1}
           </div>
           <div class="field">
             <label for="cidade" data-i18n="f_city">Cidade</label>
-            <input type="text" id="cidade" name="cidade" placeholder="Cidade do evento" data-i18n-ph="ph_city" required>
+            <input type="text" id="cidade" name="cidade" maxlength="60" autocomplete="address-level2" placeholder="Cidade do evento" data-i18n-ph="ph_city" required>
           </div>
           <div class="field">
             <label for="qtd" data-i18n="f_qty">Qtd. de profissionais</label>
-            <input type="number" id="qtd" name="qtd" min="1" placeholder="Ex.: 10" data-i18n-ph="ph_qty" required>
+            <input type="number" id="qtd" name="qtd" min="1" max="999" step="1" inputmode="numeric" placeholder="Ex.: 10" data-i18n-ph="ph_qty" required>
           </div>
           <div class="field full">
             <label for="whats">WhatsApp</label>
-            <input type="tel" id="whats" name="whats" placeholder="(00) 00000-0000" data-i18n-ph="ph_whats" required>
+            <input type="tel" id="whats" name="whats" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" data-i18n-ph="ph_whats" required>
           </div>
           <div class="field full">
             <label data-i18n="f_services">Serviços que você precisa</label>
@@ -1428,7 +1450,7 @@ body.loaded .beams{opacity:1}
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+<button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="toast">Abrindo o WhatsApp com o seu pedido...</span></div>
 
 <!-- =================== WHATSAPP FLUTUANTE =================== -->
@@ -1437,461 +1459,6 @@ body.loaded .beams{opacity:1}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.89-3.34-8.04z"/></svg>
 </a>
 
-<script>
-/* =========================================================
-   >>> CONFIGURAÇÃO — TROQUE SÓ AQUI <<<
-   WHATSAPP: código do país + DDD + número, só números (ex.: 5511987654321)
-   WHATSAPP_EXIBICAO: como o número aparece no rodapé
-   INSTAGRAM: usuário sem o @
-   EMAIL: seu e-mail de contato
-   ========================================================= */
-const CONFIG = {
-  WHATSAPP: "5511932287033",
-  WHATSAPP_EXIBICAO: "(11) 93228-7033",
-  INSTAGRAM: "vegasevents",
-  EMAIL: "contato@vegasevents.com.br"
-};
-/* ========================================================= */
-
-/* =========================================================
-   IDIOMAS — Português (padrão) / Español
-   ========================================================= */
-const ES = {
-  nav_about:"Nosotros", nav_services:"Servicios", nav_how:"Cómo Funciona", nav_gallery:"Galería", nav_quote:"Cotización",
-  slogan:"TU EVENTO EN BUENAS MANOS",
-  hero_title:"Tu Evento en Buenas Manos",
-  values_html:"PROFESIONALISMO <span>•</span> AGILIDAD <span>•</span> CONFIANZA",
-  values_plain:"PROFESIONALISMO • AGILIDAD • CONFIANZA",
-  btn_quote:"Solicitar Cotización", btn_services:"Conocer Servicios",
-  badge:"Equipo completo",
-  about_eyebrow:"Sobre Nosotros",
-  about_title:'Excelencia en cada <span class="gold-text">detalle</span>',
-  about_p1:"<strong>Vega's Events</strong> es especialista en brindar <strong>personal completo para eventos</strong>: desde conciertos y fiestas hasta bodas y eventos corporativos. Reunimos cargadores, producción, limpieza, seguridad y recepción en un solo lugar.",
-  about_p2:"Trabajamos con <strong>profesionalismo, agilidad y confianza</strong> para que tú, como contratante, no tengas que preocuparte por nada. Mientras disfrutas, nuestro equipo se encarga de cada etapa, desde la primera caja hasta el último invitado.",
-  v1:"Profesionalismo", v2:"Agilidad", v3:"Confianza",
-  srv_eyebrow:"Nuestros Servicios",
-  srv_title:'El equipo ideal para <span class="gold-text">cada momento</span>',
-  srv_sub:"Profesionales capacitados, uniformados y listos para que tu evento salga a la perfección.",
-  s1_t:"CARGADORES", s1_d:"Equipo ágil y fuerte para montaje, desmontaje y logística.",
-  s2_t:"PRODUCCIÓN", s2_d:"Apoyo integral en la producción y detrás de escena del evento.",
-  s3_t:"LIMPIEZA", s3_d:"Limpieza durante y después del evento, manteniendo todo impecable.",
-  s4_t:"SEGURIDAD", s4_d:"Seguridad capacitada para proteger el evento y a los invitados.",
-  s5_t:"RECEPCIÓN", s5_d:"Recepcionistas elegantes y amables para recibir a los invitados.",
-  btn_team:"Arma tu Equipo",
-  st1:"Eventos atendidos", st2:"Profesionales", st3:"Áreas de servicio", st4:"Compromiso",
-  how_eyebrow:"Cómo Funciona",
-  how_title:'Así de simple, en <span class="gold-text">3 pasos</span>',
-  h1_t:"Escríbenos por WhatsApp", h1_d:"Nos escribes por WhatsApp y nos cuentas todo sobre tu evento: fecha, lugar, tamaño y lo que necesitas.",
-  h2_t:"Armamos tu equipo", h2_d:"Armamos el equipo ideal para ti, con la cantidad justa de profesionales para cada función.",
-  h3_t:"Tú te relajas", h3_d:"Tú te relajas y disfrutas. Nosotros nos encargamos de todo, de principio a fin.",
-  gal_eyebrow:"Nuestro Trabajo",
-  gal_title:'Eventos con <span class="gold-text">nuestro sello</span>',
-  gal_sub:"Conciertos, fiestas, bodas y eventos corporativos: en todos, la misma dedicación.",
-  g1:"<small>Conciertos</small>Grandes Escenarios", g2:"<small>Corporativo</small>Congresos y Conferencias",
-  g3:"<small>Bodas</small>Recepción", g4:"<small>Fiestas</small>Noches Inolvidables",
-  g5:"<small>Celebraciones</small>Fiestas Privadas", g6:"<small>Festivales</small>Montaje",
-  g7:"<small>Eventos de Gala</small>Salones y Banquetes", g8:"<small>Conciertos</small>Detrás de Escena",
-  q_eyebrow:"Cotización",
-  q_title:'Hagamos realidad <span class="gold-text">tu evento</span>',
-  q_sub:"Completa los datos y recibe tu cotización directamente en WhatsApp, sin compromiso.",
-  q_l1:"Respuesta rápida", q_l2:"Equipo a la medida de tu evento", q_l3:"Profesionales uniformados y capacitados",
-  f_name:"Nombre", f_type:"Tipo de evento", f_date:"Fecha", f_city:"Ciudad", f_qty:"Cant. de profesionales",
-  ph_name:"Tu nombre completo", ph_city:"Ciudad del evento", ph_qty:"Ej.: 10", ph_whats:"+00 000 000 0000",
-  o0:"Selecciona", o1:"Concierto / Festival", o2:"Boda", o3:"Fiesta / Cumpleaños",
-  o4:"Evento Corporativo", o5:"Feria / Congreso", o6:"Graduación", o7:"Otro",
-  q_btn:"Quiero una Cotización",
-  q_note:"Al enviar, serás redirigido a nuestro WhatsApp con los datos completados.",
-  ft_about:"Sobre Nosotros", ft_nav:"NAVEGA", ft_contact:"CONTACTO",
-  ft_desc:"Personal completo para eventos: cargadores, producción, limpieza, seguridad y recepción. Profesionalismo, agilidad y confianza.",
-  rights:"Todos los derechos reservados.",
-  wa_tip:"¡Contáctanos!",
-  rot_prefix:"PERSONAL COMPLETO PARA",
-  types_title:"ATENDEMOS TODO TIPO DE EVENTO",
-  ty1:"Conciertos", ty2:"Bodas", ty3:"Corporativos", ty4:"Fiestas", ty5:"Graduaciones", ty6:"Ferias",
-  why_eyebrow:"Diferenciales", why_title:'¿Por qué elegir <span class="gold-text">Vega\'s</span>?',
-  w1_t:"Equipo capacitado", w1_d:"Profesionales preparados para cada función, con buena actitud y educación.",
-  w2_t:"Puntualidad", w2_d:"Llegamos a la hora acordada y seguimos el cronograma de tu evento.",
-  w3_t:"Uniformados", w3_d:"Equipo identificado y con una presentación impecable de principio a fin.",
-  w4_t:"Equipo a la medida", w4_d:"La cantidad justa de profesionales según el tamaño de tu evento.",
-  w5_t:"Atención rápida", w5_d:"Cotización directa por WhatsApp, sin trámites ni complicaciones.",
-  w6_t:"Todo en un solo lugar", w6_d:"Cargadores, producción, limpieza, seguridad y recepción con un único contacto.",
-  cta_eyebrow:"Hablemos", cta_title:'Tu próximo evento merece el <span class="gold-text">mejor equipo</span>',
-  cta_sub:"Cuéntanos lo que necesitas y recibe una propuesta a la medida, sin compromiso.",
-  cta_btn:"Hablar por WhatsApp", cta_btn2:"Completar Cotización",
-  f_services:"Servicios que necesitas", f_error:"Completa los campos marcados para continuar.",
-  ft_faq:"Preguntas Frecuentes", toast:"Abriendo WhatsApp con tu pedido...",
-  faq_eyebrow:"Dudas", faq_title:'Preguntas <span class="gold-text">Frecuentes</span>',
-  fq1:"¿Con cuánta anticipación debo contratar?", fa1:"Cuanto antes, mejor: así garantizamos el equipo ideal para tu fecha. Aun así, escríbenos por WhatsApp, porque siempre hacemos lo posible por atender pedidos de último momento.",
-  fq2:"¿Puedo contratar un solo servicio?", fa2:"Sí. Puedes contratar una sola función, como seguridad o recepción, o armar un equipo completo con todos los servicios.",
-  fq3:"¿Los profesionales trabajan uniformados?", fa3:"Sí. Nuestro equipo trabaja identificado, uniformado y con una actitud profesional, acorde al nivel de tu evento.",
-  fq4:"¿En qué ciudades trabajan?", fa4:"Indica la ciudad de tu evento en la cotización o por WhatsApp y confirmamos la disponibilidad del equipo para ese lugar.",
-  fq5:"¿Cómo se calcula la cotización?", fa5:"El valor depende del tipo de evento, la duración, el lugar y la cantidad de profesionales. Envíanos los detalles y armamos una propuesta a la medida, sin compromiso.",
-  marquee:"CARGADORES <i>✦</i> PRODUCCIÓN <i>✦</i> LIMPIEZA <i>✦</i> SEGURIDAD <i>✦</i> RECEPCIÓN <i>✦</i>"
-};
-const META = {
-  pt:{title:"Vega's Events | Seu Evento em Boas Mãos", desc:"Vega's Events — staff completo para eventos: carregadores, produção, limpeza, segurança e recepção. Profissionalismo, agilidade e confiança."},
-  es:{title:"Vega's Events | Tu Evento en Buenas Manos", desc:"Vega's Events — personal completo para eventos: cargadores, producción, limpieza, seguridad y recepción. Profesionalismo, agilidad y confianza."}
-};
-const FORM_TXT = {
-  pt:{head:"Solicitação de Orçamento — Vega's Events", name:"Nome", type:"Tipo de evento", date:"Data", city:"Cidade", qty:"Qtd. de profissionais", whats:"WhatsApp", services:"Serviços", none:"A definir"},
-  es:{head:"Solicitud de Cotización — Vega's Events", name:"Nombre", type:"Tipo de evento", date:"Fecha", city:"Ciudad", qty:"Cant. de profesionales", whats:"WhatsApp", services:"Servicios", none:"Por definir"}
-};
-
-let LANG = 'pt';
-// guarda o texto original em português
-document.querySelectorAll('[data-i18n]').forEach(el=> el.dataset.pt = el.innerHTML);
-document.querySelectorAll('[data-i18n-ph]').forEach(el=> el.dataset.ptPh = el.placeholder);
-
-const waLink = msg => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg || "Olá, Vega's Events!")}`;
-function applyWaLinks(){
-  document.querySelectorAll('.js-wa').forEach(a=>{
-    a.href = waLink(LANG === 'es' && a.dataset.msgEs ? a.dataset.msgEs : a.dataset.msg);
-    a.target = "_blank"; a.rel = "noopener";
-  });
-}
-
-function setLang(lang){
-  LANG = lang === 'es' ? 'es' : 'pt';
-  document.documentElement.lang = LANG === 'es' ? 'es' : 'pt-BR';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k = el.dataset.i18n;
-    el.innerHTML = (LANG === 'es' && ES[k] !== undefined) ? ES[k] : el.dataset.pt;
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
-    const k = el.dataset.i18nPh;
-    el.placeholder = (LANG === 'es' && ES[k]) ? ES[k] : el.dataset.ptPh;
-  });
-  document.title = META[LANG].title;
-  document.querySelector('meta[name="description"]').content = META[LANG].desc;
-  document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.dataset.lang === LANG));
-  applyWaLinks();
-  try{ localStorage.setItem('vegas_lang', LANG); }catch(e){}
-  document.dispatchEvent(new Event('langchange'));
-}
-document.querySelectorAll('.lang-btn').forEach(b=> b.addEventListener('click', ()=> setLang(b.dataset.lang)));
-
-// idioma inicial: ?lang=es na URL > escolha salva > idioma do navegador
-(function(){
-  let l = new URLSearchParams(location.search).get('lang');
-  if(!l){ try{ l = localStorage.getItem('vegas_lang'); }catch(e){} }
-  if(!l){ l = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'pt'; }
-  setLang(l);
-})();
-document.querySelectorAll('.js-ig').forEach(a=> a.href = `https://instagram.com/${CONFIG.INSTAGRAM}`);
-document.querySelectorAll('.js-mail').forEach(a=> a.href = `mailto:${CONFIG.EMAIL}`);
-document.querySelectorAll('.js-wa-text').forEach(s=> s.textContent = CONFIG.WHATSAPP_EXIBICAO);
-document.querySelectorAll('.js-ig-text').forEach(s=> s.textContent = '@' + CONFIG.INSTAGRAM);
-document.querySelectorAll('.js-mail-text').forEach(s=> s.textContent = CONFIG.EMAIL);
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Navbar ao rolar
-const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
-window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-// Menu mobile
-const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
-burger.addEventListener('click', ()=>{
-  burger.classList.toggle('open'); navLinks.classList.toggle('open');
-  document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  burger.classList.remove('open'); navLinks.classList.remove('open'); document.body.style.overflow='';
-}));
-
-// Animações ao rolar
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
-},{threshold:.15, rootMargin:'0px 0px -40px 0px'});
-// elementos recortados (clip-path) são revelados pelo contêiner, pois o navegador não os detecta enquanto estão ocultos
-const clipped = '.g-item, .about-img';
-document.querySelectorAll('.reveal').forEach(el=>{ if(!el.matches(clipped)) io.observe(el); });
-const cio = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting) return;
-    e.target.querySelectorAll(clipped).forEach(el=>el.classList.add('visible'));
-    cio.unobserve(e.target);
-  });
-},{threshold:.12});
-document.querySelectorAll('.gallery-grid, .about-grid').forEach(el=>cio.observe(el));
-
-// Contadores
-const countIO = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting) return;
-    const el = e.target, to = +el.dataset.to, dur = 1800, t0 = performance.now();
-    const tick = now => {
-      const p = Math.min((now - t0) / dur, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-      if(p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick); countIO.unobserve(el);
-  });
-},{threshold:.6});
-document.querySelectorAll('.count').forEach(el=>countIO.observe(el));
-
-// Partículas douradas no hero
-const sp = document.getElementById('sparkles');
-const n = window.innerWidth < 600 ? 18 : 40;
-for(let i=0;i<n;i++){
-  const s = document.createElement('i');
-  s.style.left = Math.random()*100 + '%';
-  s.style.top = (60 + Math.random()*50) + '%';
-  s.style.animationDuration = (8 + Math.random()*10) + 's';
-  s.style.animationDelay = (-Math.random()*15) + 's';
-  const sz = 1.5 + Math.random()*2.5; s.style.width = s.style.height = sz + 'px';
-  sp.appendChild(s);
-}
-
-// Lightbox da galeria
-const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
-document.querySelectorAll('.g-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-    lbImg.style.backgroundImage = `url('${item.dataset.img}')`;
-    lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
-  });
-});
-const closeLb = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); };
-lb.addEventListener('click', e => { if(e.target !== lbImg) closeLb(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLb(); });
-
-// Data mínima = hoje
-const dataInput = document.getElementById('data');
-dataInput.min = new Date().toISOString().split('T')[0];
-
-// Máscara de WhatsApp
-const whats = document.getElementById('whats');
-whats.addEventListener('input',()=>{
-  if(LANG === 'es'){ whats.value = whats.value.replace(/[^\d+\s()-]/g,'').slice(0,20); return; }
-  let v = whats.value.replace(/\D/g,'').slice(0,11);
-  if(v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
-  else if(v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
-  else if(v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
-  else if(v.length) v = v.replace(/(\d{0,2})/,'($1');
-  whats.value = v;
-});
-
-// Formulário -> WhatsApp
-document.getElementById('quoteForm').addEventListener('submit', e=>{
-  e.preventDefault();
-  const f = e.target;
-  let ok = true;
-  f.querySelectorAll('[required]').forEach(el=>{
-    const valid = el.value.trim() !== '';
-    el.classList.remove('invalid'); void el.offsetWidth;
-    if(!valid){ el.classList.add('invalid'); ok = false; }
-  });
-  document.getElementById('formError').classList.toggle('show', !ok);
-  if(!ok){ f.querySelector('.invalid')?.focus(); return; }
-
-  const d = f.data.value ? f.data.value.split('-').reverse().join('/') : '';
-  const t = FORM_TXT[LANG];
-  const tipo = f.tipo.options[f.tipo.selectedIndex].textContent;
-  const servicos = [...f.querySelectorAll('input[name="servicos"]:checked')].map(c=>{ const x = c.nextElementSibling.textContent.toLowerCase(); return x.charAt(0).toUpperCase() + x.slice(1); }).join(', ');
-  const msg =
-`*${t.head}*
-
-*${t.name}:* ${f.nome.value}
-*${t.type}:* ${tipo}
-*${t.date}:* ${d}
-*${t.city}:* ${f.cidade.value}
-*${t.qty}:* ${f.qtd.value}
-*${t.whats}:* ${f.whats.value}
-*${t.services}:* ${servicos || t.none}`;
-  const toast = document.getElementById('toast');
-  toast.classList.add('show'); setTimeout(()=> toast.classList.remove('show'), 3200);
-  setTimeout(()=> window.open(waLink(msg), '_blank'), 500);
-});
-
-/* =========================================================
-   ABERTURA — assinatura, contagem e logo voando para o menu
-   ========================================================= */
-(function(){
-  const body = document.body;
-  const loader = document.getElementById('loader');
-  const logo = document.getElementById('ldLogo');
-  const cnt = document.getElementById('ldCount');
-  const bar = document.getElementById('ldProgress');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){
-    loader.classList.add('gone'); body.classList.remove('is-loading'); body.classList.add('loaded','landed'); return;
-  }
-  let seen = false; try{ seen = sessionStorage.getItem('vegas_intro') === '1'; }catch(e){}
-  if(seen) loader.classList.add('quick');
-  const minTime = seen ? 1200 : 3100;
-  let pageReady = document.readyState === 'complete';
-  window.addEventListener('load', ()=> pageReady = true);
-  let t0, ended = false;
-
-  function tick(){
-    const el = performance.now() - t0;
-    const p = Math.min(el / minTime, pageReady ? 1 : .94);
-    cnt.textContent = Math.round(p * 100);
-    bar.style.transform = `scaleX(${p})`;
-    if((el >= minTime && pageReady) || el > minTime + 3500){ cnt.textContent = 100; bar.style.transform = 'scaleX(1)'; exit(); }
-    else requestAnimationFrame(tick);
-  }
-  function start(){
-    if(t0) return;
-    t0 = performance.now(); loader.classList.add('go'); requestAnimationFrame(tick);
-  }
-  function exit(){
-    if(ended) return; ended = true;
-    try{ sessionStorage.setItem('vegas_intro','1'); }catch(e){}
-    loader.classList.add('out');
-    setTimeout(()=>{
-      // o logo da abertura voa e encolhe até o logo do menu
-      const target = document.querySelector('.nav .logo-ring').getBoundingClientRect();
-      const src = logo.getBoundingClientRect();
-      const sc = target.width / src.width;
-      const dx = (target.left + target.width / 2) - (src.left + src.width / 2);
-      const dy = (target.top + target.height / 2) - (src.top + src.height / 2);
-      logo.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
-      loader.classList.add('open');
-    }, 380);
-    setTimeout(()=>{ body.classList.add('loaded'); body.classList.remove('is-loading'); }, 700);
-    setTimeout(()=>{ body.classList.add('landed'); loader.classList.add('land'); }, 1480);
-    setTimeout(()=> loader.classList.add('gone'), 1900);
-  }
-  // espera a fonte da assinatura (máx. 1,2s) para escrever "Vega's" com a letra certa
-  const font = (document.fonts && document.fonts.load) ? document.fonts.load('84px "Great Vibes"') : Promise.resolve();
-  Promise.race([font, new Promise(r => setTimeout(r, 1200))]).then(start, start);
-})();
-
-/* =========================================================
-   PALAVRAS QUE GIRAM NA CAPA
-   ========================================================= */
-(function(){
-  const WORDS = {
-    pt:['SHOWS','CASAMENTOS','EVENTOS CORPORATIVOS','FESTAS','FEIRAS E CONGRESSOS','FORMATURAS'],
-    es:['CONCIERTOS','BODAS','EVENTOS CORPORATIVOS','FIESTAS','FERIAS Y CONGRESOS','GRADUACIONES']
-  };
-  const w = document.getElementById('rotWord');
-  if(!w) return;
-  let i = 0;
-  const show = ()=> w.textContent = WORDS[LANG][i % WORDS[LANG].length];
-  document.addEventListener('langchange', show); show();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(()=>{
-    w.classList.add('out');
-    setTimeout(()=>{
-      i++; show();
-      w.classList.remove('out'); w.classList.add('in');
-      void w.offsetWidth;
-      w.classList.remove('in');
-    }, 450);
-  }, 2600);
-})();
-
-/* =========================================================
-   PROGRESSO DE ROLAGEM + PARALLAX DA CAPA
-   ========================================================= */
-(function(){
-  const prog = document.getElementById('progress');
-  const bg = document.getElementById('heroParallax');
-  const content = document.getElementById('heroContent');
-  let ticking = false;
-  function update(){
-    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    if(y < innerHeight * 1.2){
-      bg.style.transform = `translate3d(0,${y * .35}px,0)`;
-      content.style.transform = `translate3d(0,${y * .18}px,0)`;
-      content.style.opacity = Math.max(1 - y / (innerHeight * .75), 0);
-    }
-    ticking = false;
-  }
-  window.addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(update); ticking = true; } }, {passive:true});
-  update();
-})();
-
-/* =========================================================
-   LINK ATIVO NO MENU
-   ========================================================= */
-(function(){
-  const links = [...document.querySelectorAll('.nav-links a:not(.btn)')];
-  const map = {};
-  links.forEach(a=>{ const id = a.getAttribute('href').slice(1); (map[id] = map[id] || []).push(a); });
-  const sio = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        links.forEach(a=>a.classList.remove('active'));
-        (map[e.target.id] || []).forEach(a=>a.classList.add('active'));
-      }
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  document.querySelectorAll('section[id]').forEach(sec=>sio.observe(sec));
-})();
-
-/* =========================================================
-   CURSOR DOURADO + CARDS 3D (apenas mouse)
-   ========================================================= */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const ring = document.getElementById('cursorRing');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  window.addEventListener('mousemove', e=>{ mx = e.clientX; my = e.clientY; ring.classList.add('on'); }, {passive:true});
-  document.addEventListener('mouseleave', ()=> ring.classList.remove('on'));
-  (function loop(){
-    rx += (mx - rx) * .18; ry += (my - ry) * .18;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    requestAnimationFrame(loop);
-  })();
-  document.querySelectorAll('a,button,.g-item,.lang-btn,input,select').forEach(el=>{
-    el.addEventListener('mouseenter', ()=> ring.classList.add('hover'));
-    el.addEventListener('mouseleave', ()=> ring.classList.remove('hover'));
-  });
-
-  document.querySelectorAll('.service').forEach(card=>{
-    card.addEventListener('mousemove', e=>{
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      card.classList.add('tilting');
-      card.style.transform = `perspective(900px) translateY(-10px) rotateX(${(.5 - py) * 10}deg) rotateY(${(px - .5) * 12}deg)`;
-      card.style.setProperty('--mx', px * 100 + '%');
-      card.style.setProperty('--my', py * 100 + '%');
-    });
-    card.addEventListener('mouseleave', ()=>{
-      card.classList.remove('tilting');
-      card.style.transition = 'transform .7s cubic-bezier(.22,.8,.26,1),border-color .4s,box-shadow .5s';
-      card.style.transform = '';
-      setTimeout(()=> card.style.transition = '', 700);
-    });
-  });
-
-  // botões dourados "magnéticos"
-  document.querySelectorAll('.hero-actions .btn, .services-cta .btn').forEach(btn=>{
-    btn.addEventListener('mousemove', e=>{
-      const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .18}px,${(e.clientY - r.top - r.height/2) * .3}px)`;
-    });
-    btn.addEventListener('mouseleave', ()=> btn.style.transform = '');
-  });
-}
-
-/* =========================================================
-   PERGUNTAS FREQUENTES (abre uma por vez)
-   ========================================================= */
-document.querySelectorAll('.faq-q').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const item = btn.closest('.faq-item'), open = !item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
-    if(open){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
-  });
-});
-
-/* =========================================================
-   VOLTAR AO TOPO + LIMPAR ERRO AO DIGITAR
-   ========================================================= */
-(function(){
-  const btn = document.getElementById('toTop');
-  window.addEventListener('scroll', ()=> btn.classList.toggle('show', window.scrollY > innerHeight * 1.2), {passive:true});
-  btn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
-  document.querySelectorAll('#quoteForm [required]').forEach(el=>{
-    el.addEventListener('input', ()=>{ if(el.value.trim()) el.classList.remove('invalid'); if(!document.querySelector('#quoteForm .invalid')) document.getElementById('formError').classList.remove('show'); });
-    el.addEventListener('change', ()=> el.dispatchEvent(new Event('input')));
-  });
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
