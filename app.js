@@ -335,7 +335,7 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
   }
   let seen = false; try{ seen = sessionStorage.getItem('vegas_intro') === '1'; }catch(e){}
   if(seen) loader.classList.add('quick');
-  const minTime = seen ? 900 : 2700;
+  const minTime = seen ? 650 : 1750;
   let t0, ended = false;
 
   function tick(){
@@ -363,14 +363,14 @@ document.getElementById('quoteForm').addEventListener('submit', e=>{
       const dy = (target.top + target.height / 2) - (src.top + src.height / 2);
       logo.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
       loader.classList.add('open');
-    }, 380);
-    setTimeout(()=>{ body.classList.add('loaded'); body.classList.remove('is-loading'); }, 700);
-    setTimeout(()=>{ body.classList.add('landed'); loader.classList.add('land'); }, 1480);
-    setTimeout(()=> loader.classList.add('gone'), 1900);
+    }, 240);
+    setTimeout(()=>{ body.classList.add('loaded'); body.classList.remove('is-loading'); }, 430);
+    setTimeout(()=>{ body.classList.add('landed'); loader.classList.add('land'); }, 960);
+    setTimeout(()=> loader.classList.add('gone'), 1250);
   }
   // espera a fonte da assinatura (máx. 1,2s) para escrever "Vega's" com a letra certa
   const font = (document.fonts && document.fonts.load) ? document.fonts.load('84px "Great Vibes"') : Promise.resolve();
-  Promise.race([font, new Promise(r => setTimeout(r, 1200))]).then(start, start);
+  Promise.race([font, new Promise(r => setTimeout(r, 500))]).then(start, start);
 })();
 
 /* =========================================================
@@ -519,6 +519,14 @@ document.querySelectorAll('.faq-q').forEach(btn=>{
 (function(){
   const OK = /^url\('https:\/\/images\.unsplash\.com\/[^')]+'\)(,linear-gradient\([^()]*\))?$/;
   const load = el => { const bg = el.dataset.bg || ''; if(OK.test(bg)) el.style.backgroundImage = bg; el.removeAttribute('data-bg'); };
+  // fundos de seção (data-photo): só carregam perto de aparecer
+  const PHOTO = /^https:\/\/images\.unsplash\.com\/[\w\-./?=&%]+$/;
+  const photos = [...document.querySelectorAll('[data-photo]')];
+  const setPhoto = el => { const u = el.dataset.photo; if(PHOTO.test(u)) el.style.setProperty('--photo', `url("${u}")`); el.removeAttribute('data-photo'); };
+  if('IntersectionObserver' in window){
+    const pio2 = new IntersectionObserver(es=> es.forEach(e=>{ if(e.isIntersecting){ setPhoto(e.target); pio2.unobserve(e.target); } }), {rootMargin:'700px 0px'});
+    photos.forEach(el=> pio2.observe(el));
+  } else photos.forEach(setPhoto);
   const els = [...document.querySelectorAll('[data-bg]')];
   if(!('IntersectionObserver' in window)){ els.forEach(load); return; }
   // observa o card (a foto em si pode estar recortada pela animação); ao chegar perto, carrega a foto dele

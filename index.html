@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="no-js">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,13 +27,21 @@
 <meta name="twitter:description" content="Staff completo para eventos em todo o Brasil e na América do Sul: carregadores, produção, limpeza, segurança e recepção.">
 <meta name="twitter:image" content="https://vegaseventos.vercel.app/og-vegas.jpg">
 <meta name="twitter:image:alt" content="Vega's Events — Seu evento em boas mãos">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=80">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/great-vibes-vegas.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cinzel.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/montserrat.woff2" crossorigin>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=70&w=900" media="(max-width: 700px)">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=70&w=1600" media="(min-width: 701px) and (max-width: 1500px)">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=70&w=2200" media="(min-width: 1501px)">
+<script src="app.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vega's Events", "url": "https://vegaseventos.vercel.app/", "logo": "https://vegaseventos.vercel.app/apple-touch-icon.png", "image": "https://vegaseventos.vercel.app/og-vegas.jpg", "slogan": "Seu evento em boas mãos", "description": "Staff completo para eventos em todo o Brasil e na América do Sul: carregadores, produção, limpeza, segurança e recepção.", "areaServed": [{"@type": "Country", "name": "Brasil"}, {"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Bolívia"}, {"@type": "Country", "name": "Chile"}, {"@type": "Country", "name": "Colômbia"}, {"@type": "Country", "name": "Equador"}, {"@type": "Country", "name": "Guiana"}, {"@type": "Country", "name": "Paraguai"}, {"@type": "Country", "name": "Peru"}, {"@type": "Country", "name": "Suriname"}, {"@type": "Country", "name": "Uruguai"}, {"@type": "Country", "name": "Venezuela"}], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-93228-7033", "contactType": "customer service", "email": "vkalleby989@gmail.com", "availableLanguage": ["Portuguese", "Spanish"]}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* Fontes hospedadas no próprio site (sem esperar o Google) */
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/great-vibes-vegas.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/cinzel.woff2) format('woff2-variations'),url(fonts/cinzel.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat.woff2) format('woff2-variations'),url(fonts/montserrat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* =========================================================
    VEGA'S EVENTS — Paleta
    ========================================================= */
@@ -213,9 +221,10 @@ section{position:relative;padding:110px 0}
   background-color:#0a0805;
 }
 .hero-bg{
+  --hero-photo:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=70&w=2200');
   position:absolute;inset:-5%;z-index:0;
   background:
-    url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat,
+    var(--hero-photo) center/cover no-repeat,
     radial-gradient(ellipse at 30% 20%,rgba(212,175,55,.35),transparent 50%),
     radial-gradient(ellipse at 75% 30%,rgba(255,215,0,.2),transparent 45%),
     #0a0805;
@@ -276,7 +285,7 @@ section{position:relative;padding:110px 0}
 .about-img{
   position:relative;border-radius:var(--radius);aspect-ratio:4/5;
   background:
-    url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=80') center/cover,
+    var(--photo,none) center/cover,
     linear-gradient(135deg,#2a2112,#0f0c07);
 }
 .about-img::before{
@@ -421,7 +430,7 @@ section{position:relative;padding:110px 0}
    ========================================================= */
 .stats{padding:70px 0;background:
   linear-gradient(90deg,rgba(10,10,10,.92),rgba(10,10,10,.82)),
-  url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=80') center/cover fixed,
+  url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=70') center/cover fixed,
   #120e06;
   border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25);
 }
@@ -441,7 +450,7 @@ section{position:relative;padding:110px 0}
   position:relative;padding:56px 44px;display:flex;flex-direction:column;justify-content:center;
   background:
     linear-gradient(180deg,rgba(10,10,10,.65),rgba(10,10,10,.95)),
-    url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80') center/cover,
+    var(--photo,none) center/cover,
     #17120a;
 }
 .quote-side h2{font-family:'Cinzel',serif;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;margin-bottom:18px}
@@ -658,7 +667,7 @@ section{position:relative;padding:110px 0}
   background:
     radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.22),transparent 60%),
     linear-gradient(180deg,rgba(10,10,10,.75),rgba(10,10,10,.92)),
-    url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1600&q=80') center/cover,
+    var(--photo,none) center/cover,
     #120e06;
 }
 .cta-box::after{
@@ -736,13 +745,17 @@ section{position:relative;padding:110px 0}
 }
 
 /* =========================================================
-   SEM JAVASCRIPT: mostra tudo direto, sem abertura
+   SEGURANÇA DE CARREGAMENTO: se o JavaScript não carregar,
+   em 6s a abertura some e o conteúdo aparece mesmo assim
    ========================================================= */
-.no-js #loader,.no-js .cursor-ring,.no-js .to-top{display:none!important}
-.no-js body{overflow:auto!important}
-.no-js .intro,.no-js .reveal,.no-js .nav .logo,.no-js .nav .nav-links,.no-js .nav .lang,.no-js .nav .burger,.no-js .wa-float{
-  opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important}
-.no-js .g-item.reveal .g-photo{transform:none}
+@keyframes failsafe-hide{to{visibility:hidden;opacity:0}}
+@keyframes failsafe-show{to{opacity:1;transform:none;filter:none;clip-path:none}}
+@keyframes failsafe-unlock{to{overflow:auto}}
+html:not(.js) #loader{animation:failsafe-hide 0s 6s forwards}
+html:not(.js) body.is-loading{animation:failsafe-unlock 0s 6s forwards}
+@keyframes failsafe-fade{to{opacity:1}}
+html:not(.js) .intro,html:not(.js) .reveal,html:not(.js) .nav .logo,html:not(.js) .nav .lang,html:not(.js) .wa-float{animation:failsafe-show 0s 6s forwards}
+html:not(.js) .nav .nav-links{animation:failsafe-fade 0s 6s forwards}
 
 /* =========================================================
    ACESSIBILIDADE + NAVEGAÇÃO
@@ -760,10 +773,10 @@ section[id]{scroll-margin-top:72px}
 body.is-loading{overflow:hidden}
 #loader{position:fixed;inset:0;z-index:1000;pointer-events:all}
 #loader.gone{display:none}
-.ld-panel{position:absolute;top:0;bottom:0;width:50.5%;background:#050505;z-index:0;transition:transform 1.25s cubic-bezier(.77,0,.18,1)}
+.ld-panel{position:absolute;top:0;bottom:0;width:50.5%;background:#050505;z-index:0;transition:transform 0.78s cubic-bezier(.77,0,.18,1)}
 .ld-panel.l{left:0}.ld-panel.r{right:0}
 .ld-panel::after{
-  content:"";position:absolute;top:0;bottom:0;width:1px;opacity:0;transition:opacity .4s;
+  content:"";position:absolute;top:0;bottom:0;width:1px;opacity:0;transition:opacity 0.25s;
   background:linear-gradient(180deg,transparent,var(--gold-bright) 30%,var(--gold) 70%,transparent);
   box-shadow:0 0 18px 2px rgba(255,215,0,.5);
 }
@@ -774,17 +787,17 @@ body.is-loading{overflow:hidden}
 .ld-spot{
   position:absolute;top:0;bottom:0;left:-50%;width:200%;z-index:1;pointer-events:none;opacity:0;transform:translateX(-30%);
   background:radial-gradient(ellipse 22% 48% at 50% 46%,rgba(212,175,55,.26),rgba(212,175,55,.06) 55%,transparent 75%);
-  transition:opacity .5s;
+  transition:opacity 0.31s;
 }
-#loader.go .ld-spot{animation:ld-spot 2.4s cubic-bezier(.22,.8,.26,1) forwards}
+#loader.go .ld-spot{animation:ld-spot 1.49s cubic-bezier(.22,.8,.26,1) forwards}
 @keyframes ld-spot{to{opacity:1;transform:none}}
 .ld-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ld-logo{position:relative;width:220px;height:220px;will-change:transform;transition:transform 1.15s cubic-bezier(.77,0,.18,1),opacity .35s}
+.ld-logo{position:relative;width:220px;height:220px;will-change:transform;transition:transform 0.71s cubic-bezier(.77,0,.18,1),opacity 0.22s}
 .ld-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ld-ring .c1{fill:none;stroke:url(#ldGrad);stroke-width:1.8;stroke-dasharray:680;stroke-dashoffset:680;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
 .ld-ring .c2{fill:none;stroke:rgba(212,175,55,.45);stroke-width:.8;stroke-dasharray:2 7;opacity:0;transform-origin:center;transform-box:fill-box}
-#loader.go .c1{animation:ld-draw 1.4s cubic-bezier(.65,0,.35,1) .1s forwards}
-#loader.go .c2{animation:ld-fade .8s ease .9s forwards,ld-rot 24s linear infinite}
+#loader.go .c1{animation:ld-draw 0.87s cubic-bezier(.65,0,.35,1) 0.06s forwards}
+#loader.go .c2{animation:ld-fade 0.5s ease 0.56s forwards,ld-rot 14.88s linear infinite}
 @keyframes ld-draw{to{stroke-dashoffset:0}}
 @keyframes ld-fade{to{opacity:1}}
 @keyframes ld-rot{to{transform:rotate(360deg)}}
@@ -794,17 +807,17 @@ body.is-loading{overflow:hidden}
   fill:url(#ldGrad2);fill-opacity:0;stroke:url(#ldGrad);stroke-width:1.1;
   stroke-dasharray:1500;stroke-dashoffset:1500;
 }
-#loader.go .ld-sign text{animation:ld-sign 2s cubic-bezier(.45,0,.2,1) .45s forwards,ld-ink .9s ease 1.85s forwards}
+#loader.go .ld-sign text{animation:ld-sign 1.24s cubic-bezier(.45,0,.2,1) 0.28s forwards,ld-ink 0.56s ease 1.15s forwards}
 @keyframes ld-sign{to{stroke-dashoffset:0}}
 @keyframes ld-ink{to{fill-opacity:1;stroke-width:0}}
 .ld-sign{filter:drop-shadow(0 0 0 rgba(255,215,0,0))}
-#loader.go .ld-sign{animation:ld-glow 1.2s ease 2s forwards}
+#loader.go .ld-sign{animation:ld-glow 0.74s ease 1.24s forwards}
 @keyframes ld-glow{to{filter:drop-shadow(0 0 14px rgba(255,215,0,.45))}}
 .ld-events{
   position:absolute;left:0;right:0;top:66%;text-align:center;padding-left:.42em;
   font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:1.2em;color:var(--white);opacity:0;
 }
-#loader.go .ld-events{animation:ld-sub 1.2s cubic-bezier(.22,.8,.26,1) 1.55s forwards}
+#loader.go .ld-events{animation:ld-sub 0.74s cubic-bezier(.22,.8,.26,1) 0.96s forwards}
 @keyframes ld-sub{to{opacity:1;letter-spacing:.42em}}
 .ld-glint{position:absolute;width:22px;height:22px;opacity:0;pointer-events:none}
 .ld-glint::before,.ld-glint::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;box-shadow:0 0 8px 2px rgba(255,215,0,.9)}
@@ -813,21 +826,21 @@ body.is-loading{overflow:hidden}
 .ld-glint.g1{top:9%;right:13%}
 .ld-glint.g2{bottom:12%;left:11%;width:16px;height:16px}
 .ld-glint.g3{top:30%;left:72%;width:12px;height:12px}
-#loader.go .g1{animation:ld-glint .9s ease 2.15s}
-#loader.go .g2{animation:ld-glint .9s ease 2.45s}
-#loader.go .g3{animation:ld-glint .8s ease 2.7s}
+#loader.go .g1{animation:ld-glint 0.56s ease 1.33s}
+#loader.go .g2{animation:ld-glint 0.56s ease 1.52s}
+#loader.go .g3{animation:ld-glint 0.5s ease 1.67s}
 @keyframes ld-glint{0%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
 .ld-tag{
   margin-top:36px;padding-left:.45em;font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.45em;
-  color:var(--white);opacity:0;transform:translateY(12px);text-align:center;transition:opacity .4s;
+  color:var(--white);opacity:0;transform:translateY(12px);text-align:center;transition:opacity 0.25s;
 }
-#loader.go .ld-tag{animation:ld-up 1s cubic-bezier(.22,.8,.26,1) 2s forwards}
+#loader.go .ld-tag{animation:ld-up 0.62s cubic-bezier(.22,.8,.26,1) 1.24s forwards}
 @keyframes ld-up{to{opacity:1;transform:none}}
-.ld-count{position:absolute;right:40px;bottom:30px;z-index:3;font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.2em;color:var(--gold);transition:opacity .4s}
+.ld-count{position:absolute;right:40px;bottom:30px;z-index:3;font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.2em;color:var(--gold);transition:opacity 0.25s}
 .ld-count small{font-size:.65rem;margin-left:2px}
-.ld-progress{position:absolute;left:0;bottom:0;z-index:3;height:2px;width:100%;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(255,215,0,.6);transition:opacity .4s}
+.ld-progress{position:absolute;left:0;bottom:0;z-index:3;height:2px;width:100%;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(255,215,0,.6);transition:opacity 0.25s}
 #loader.out .ld-tag,#loader.out .ld-count,#loader.out .ld-progress,#loader.out .ld-spot{opacity:0!important;animation:none}
-#loader.out .c2{opacity:0!important;transition:opacity .3s}
+#loader.out .c2{opacity:0!important;transition:opacity 0.19s}
 #loader.land .ld-logo{opacity:0}
 /* visita repetida: versão rápida */
 #loader.quick *{animation-duration:.7s!important;animation-delay:0s!important}
@@ -1045,7 +1058,17 @@ html,body{overflow-x:hidden}
   .why-card:nth-child(4){grid-column:2 / span 2}
 }
 @media (min-width:601px) and (max-width:900px){.why-card:last-child{grid-column:1 / -1}}
+@media (max-width:1500px){.hero-bg{--hero-photo:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=70&w=1600')}}
+@media (max-width:700px){.hero-bg{--hero-photo:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=70&w=900')}}
 </style>
+<noscript><style>
+#loader,.cursor-ring,.to-top{display:none!important}
+body{overflow:auto!important}
+.nav .nav-links{opacity:1!important;animation:none!important}
+.intro,.reveal,.nav .logo,.nav .lang,.nav .burger,.wa-float{
+  opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important}
+.g-item.reveal .g-photo{transform:none}
+</style></noscript>
 </head>
 <body class="is-loading">
 <a class="skip" href="#sobre" data-i18n="skip">Pular para o conteúdo</a>
@@ -1135,7 +1158,7 @@ html,body{overflow-x:hidden}
 <!-- =================== SOBRE =================== -->
 <section class="about" id="sobre">
   <div class="container about-grid">
-    <div class="about-img reveal left">
+    <div class="about-img reveal left" data-photo="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=70">
       <div class="about-badge">
         <strong class="gold-text">100%</strong>
         <small data-i18n="badge">Equipe completa</small>
@@ -1191,7 +1214,7 @@ html,body{overflow-x:hidden}
     <div class="services-grid">
       <!-- CARREGADORES -->
       <article class="service reveal" style="transition-delay:.05s">
-        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=70'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l3 13"/><circle cx="9" cy="19" r="2"/><path d="M11 19h9"/><rect x="10" y="8" width="7" height="7" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/></svg>
@@ -1203,7 +1226,7 @@ html,body{overflow-x:hidden}
 
       <!-- PRODUÇÃO -->
       <article class="service reveal" style="transition-delay:.15s">
-        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=70'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1215,7 +1238,7 @@ html,body{overflow-x:hidden}
 
       <!-- LIMPEZA -->
       <article class="service reveal" style="transition-delay:.25s">
-        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=70'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m19 3-7.5 7.5"/><path d="M13.5 12.5 11.5 10.5a2 2 0 0 0-2.8 0L4 15l5 5 4.5-4.7a2 2 0 0 0 0-2.8z"/><path d="m6.5 17.5 2-2"/><path d="m4 15 5 5"/><path d="M17 15h.01M20 18h.01M19 13h.01"/></svg>
@@ -1227,7 +1250,7 @@ html,body{overflow-x:hidden}
 
       <!-- SEGURANÇA -->
       <article class="service reveal" style="transition-delay:.35s">
-        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=70'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -1239,7 +1262,7 @@ html,body{overflow-x:hidden}
 
       <!-- RECEPÇÃO -->
       <article class="service reveal" style="transition-delay:.45s">
-        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
+        <div class="service-photo" data-bg="url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=70'),linear-gradient(160deg,#3a2c12,#0d0a05)"></div>
         <div class="service-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="5" cy="9" r="2"/><path d="M1.5 19v-1a3 3 0 0 1 3-3"/><circle cx="19" cy="9" r="2"/><path d="M22.5 19v-1a3 3 0 0 0-3-3"/></svg>
@@ -1367,36 +1390,36 @@ html,body{overflow-x:hidden}
       <p data-i18n="gal_sub">Shows, festas, casamentos e eventos corporativos: em todos eles, a mesma dedicação.</p>
     </div>
     <div class="gallery-grid">
-      <div class="g-item tall reveal" style="--gd:0.00s" data-img="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80')"></div>
+      <div class="g-item tall reveal" style="--gd:0.00s" data-img="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=70')"></div>
         <div class="g-caption" data-i18n="g1"><small>Shows</small>Grandes Palcos</div>
       </div>
-      <div class="g-item wide reveal" style="--gd:0.12s" data-img="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80')"></div>
+      <div class="g-item wide reveal" style="--gd:0.12s" data-img="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=70')"></div>
         <div class="g-caption" data-i18n="g2"><small>Corporativo</small>Congressos e Palestras</div>
       </div>
-      <div class="g-item reveal" style="--gd:0.24s" data-img="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=700&q=80')"></div>
+      <div class="g-item reveal" style="--gd:0.24s" data-img="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=700&q=70')"></div>
         <div class="g-caption" data-i18n="g3"><small>Casamentos</small>Recepção</div>
       </div>
-      <div class="g-item reveal" style="--gd:0.36s" data-img="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80')"></div>
+      <div class="g-item reveal" style="--gd:0.36s" data-img="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=70')"></div>
         <div class="g-caption" data-i18n="g4"><small>Festas</small>Noites Inesquecíveis</div>
       </div>
-      <div class="g-item tall reveal" style="--gd:0.00s" data-img="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80')"></div>
+      <div class="g-item tall reveal" style="--gd:0.00s" data-img="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=70')"></div>
         <div class="g-caption" data-i18n="g5"><small>Celebrações</small>Festas Privadas</div>
       </div>
-      <div class="g-item reveal" style="--gd:0.12s" data-img="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80')"></div>
+      <div class="g-item reveal" style="--gd:0.12s" data-img="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=70')"></div>
         <div class="g-caption" data-i18n="g6"><small>Festivais</small>Montagem</div>
       </div>
-      <div class="g-item wide reveal" style="--gd:0.24s" data-img="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80')"></div>
+      <div class="g-item wide reveal" style="--gd:0.24s" data-img="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=70')"></div>
         <div class="g-caption" data-i18n="g7"><small>Eventos de Gala</small>Salões e Banquetes</div>
       </div>
-      <div class="g-item reveal" style="--gd:0.36s" data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80">
-        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80')"></div>
+      <div class="g-item reveal" style="--gd:0.36s" data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=70">
+        <div class="g-photo" data-bg="url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=70')"></div>
         <div class="g-caption" data-i18n="g8"><small>Shows</small>Bastidores</div>
       </div>
     </div>
@@ -1411,7 +1434,7 @@ html,body{overflow-x:hidden}
 <!-- =================== CHAMADA =================== -->
 <section class="cta">
   <div class="container">
-    <div class="cta-box reveal zoom">
+    <div class="cta-box reveal zoom" data-photo="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1400&q=70">
       <span class="eyebrow" data-i18n="cta_eyebrow">Vamos conversar</span>
       <h2 data-i18n="cta_title">Seu próximo evento merece a <span class="gold-text">melhor equipe</span></h2>
       <p data-i18n="cta_sub">Conte para a gente o que você precisa e receba uma proposta sob medida, sem compromisso.</p>
@@ -1455,7 +1478,7 @@ html,body{overflow-x:hidden}
 <section class="quote" id="orcamento">
   <div class="container">
     <div class="quote-wrap reveal zoom">
-      <div class="quote-side">
+      <div class="quote-side" data-photo="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=70">
         <span class="eyebrow" data-i18n="q_eyebrow">Orçamento</span>
         <h2 data-i18n="q_title">Vamos fazer o seu evento <span class="gold-text">acontecer</span></h2>
         <p data-i18n="q_sub">Preencha os dados e receba seu orçamento direto no WhatsApp, sem compromisso.</p>
@@ -1590,6 +1613,6 @@ html,body{overflow-x:hidden}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.89-3.34-8.04z"/></svg>
 </a>
 
-<script src="app.js"></script>
+
 </body>
 </html>
