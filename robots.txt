@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vegaseventos.vercel.app/sitemap.xml
+Sitemap: https://vegasevents.com.br/sitemap.xml

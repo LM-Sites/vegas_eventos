@@ -44,6 +44,9 @@ As fotos atuais são provisórias (Unsplash). Para trocar, substitua os links `h
 
 ## Publicação
 
+No ar em **https://vegasevents.com.br** (Vercel).
+
+
 O site é estático e pode ser publicado na Vercel (importando este repositório) ou no GitHub Pages (Settings → Pages → Branch: `main`).
 
 ## Segurança
