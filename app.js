@@ -13,7 +13,7 @@ const CONFIG = {
   WHATSAPP: "5511932287033",
   WHATSAPP_EXIBICAO: "(11) 93228-7033",
   INSTAGRAM: "",
-  EMAIL: "vkalleby989@gmail.com"
+  EMAIL: "vitorsantoskc989@gmail.com"
 };
 /* ========================================================= */
 

@@ -22,7 +22,7 @@ const CONFIG = {
   WHATSAPP: "5511932287033",          // 55 + DDD + número, só números
   WHATSAPP_EXIBICAO: "(11) 93228-7033",
   INSTAGRAM: "",                      // sem o @ — vazio = não aparece no site
-  EMAIL: "vkalleby989@gmail.com"      // vazio = não aparece no site
+  EMAIL: "vitorsantoskc989@gmail.com"      // vazio = não aparece no site
 };
 ```
 
